@@ -26,6 +26,11 @@
       "description": "Administer tenants, authorization grants and BYOC approvals."
     },
     {
+      "name": "re8ch-pg-admin",
+      "source": "./plugins/re8ch-pg-admin",
+      "description": "Administer the adopted PG authority through preview-bound database workflows."
+    },
+    {
       "name": "re8ch-tenant",
       "source": "./plugins/re8ch-tenant",
       "description": "Use tenant-scoped RE8CH cloud capabilities through OAuth."

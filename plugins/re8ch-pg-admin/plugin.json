@@ -1,0 +1,30 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "re8ch-pg-admin",
+  "version": "0.1.0",
+  "description": "Administer the adopted RE8CH PostgreSQL authority through preview-bound workflows.",
+  "author": {"name": "RE8CH", "url": "https://github.com/re8ch"},
+  "homepage": "https://re8ch.github.io/tool-distribution/#re8ch-pg-admin",
+  "repository": "https://github.com/re8ch/tool-distribution",
+  "keywords": ["re8ch", "postgresql", "database", "administration", "mcp"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "RE8CH PG Admin",
+        "shortDescription": "Administer the adopted PG authority.",
+        "longDescription": "Protected PostgreSQL administration and migration workflows using PG Identity OAuth, exact previews and approval-bound writes.",
+        "developerName": "RE8CH",
+        "category": "Developer Tools",
+        "capabilities": ["Interactive", "Write", "OAuth", "MCP"],
+        "websiteURL": "https://re8ch.github.io/tool-distribution/#re8ch-pg-admin",
+        "privacyPolicyURL": "https://re8ch.github.io/tool-distribution/privacy.html",
+        "termsOfServiceURL": "https://re8ch.github.io/tool-distribution/terms.html",
+        "defaultPrompt": [
+          "Inspect PG administration readiness.",
+          "Preview this reviewed database migration before applying it."
+        ],
+        "brandColor": "#FF5A36"
+      }
+    }
+  }
+}

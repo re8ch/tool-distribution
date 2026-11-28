@@ -4,7 +4,7 @@
   "repository": "https://github.com/re8ch/tool-distribution",
   "pluginRepository": "https://github.com/re8ch/tool-distribution",
   "marketplace": "re8ch-tools",
-  "updated": "2026-10-02",
+  "updated": "2026-11-29",
   "channels": [
     {
       "id": "openai-private",
@@ -195,6 +195,18 @@
         "role": "owner",
         "status": "live",
         "url": "https://admin.re8ch.com:8443/mcp"
+      }
+    },
+    {
+      "id": "re8ch-pg-admin",
+      "name": "PG Admin",
+      "summary": "Administer the adopted PostgreSQL authority through preview-bound workflows.",
+      "access": "RE8CH Platform Admins in the Admin Meta tenant; PG Identity and per-operation policy enforce access.",
+      "selector": "re8ch-pg-admin@re8ch-tools",
+      "mcp": {
+        "role": "owner",
+        "status": "live",
+        "url": "https://pg-re8ch-mcp.service.re8ch.com/mcp"
       }
     },
     {

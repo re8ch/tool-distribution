@@ -53,6 +53,18 @@
       "category": "Productivity"
     },
     {
+      "name": "re8ch-pg-admin",
+      "source": {
+        "source": "local",
+        "path": "./plugins/re8ch-pg-admin"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
       "name": "re8ch-tenant",
       "source": {
         "source": "local",
