@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "re8ch-pg-admin": {
+      "type": "http",
+      "url": "https://pg-re8ch-mcp.service.re8ch.com/mcp",
+      "scopes": ["openid", "profile", "email", "offline_access"]
+    }
+  }
+}

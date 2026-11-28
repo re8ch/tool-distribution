@@ -21,7 +21,7 @@ python3 scripts/validate_catalog.py
 
 Use `re8ch/tool-distribution` as the marketplace repository in Claude, Claude
 Code or Codex. The repository contains both `.claude-plugin/marketplace.json`
-and `.agents/plugins/marketplace.json`, with the same five plugin names.
+and `.agents/plugins/marketplace.json`, with the same six plugin names.
 
 Claude Code:
 
@@ -33,5 +33,9 @@ claude plugin install re8ch-tenant@re8ch-tools
 Codex: add `https://github.com/re8ch/tool-distribution.git` as a Git-source
 plugin marketplace, then choose a plugin from `re8ch-tools`. Installing the
 files does not grant permission to operate RE8CH services.
+
+The protected PostgreSQL administration resource is packaged separately as
+`re8ch-pg-admin@re8ch-tools`. It discovers PG Identity OAuth from the MCP
+resource and does not embed a token, client secret or static OAuth client.
 
 WorkBuddy connector bundles are in [`distribution/workbuddy/`](distribution/workbuddy/).
