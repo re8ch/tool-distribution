@@ -146,7 +146,7 @@ def main() -> None:
     with zipfile.ZipFile(workbuddy_archive) as package:
         workbuddy_names = set(package.namelist())
     for required in (
-        "re8ch/connector-meta.json", "re8ch/mcp.json", "re8ch/icon.svg"
+        "re8ch/connector-meta.json", "re8ch/mcp.json", "re8ch/icon.png"
     ):
         if required not in workbuddy_names:
             raise SystemExit(f"WorkBuddy bundle is missing {required}")
