@@ -1,17 +1,16 @@
 ---
 name: tenant-registry
-description: Consume Harbor registry capabilities granted to the authenticated RE8CH tenant.
+description: Compatibility route for the cloud Re8ch tenant registry workflow; use Runtime Registry terminology and current organization capabilities.
 ---
 
-# Tenant Registry
+# RE8CH Runtime Registry Compatibility
 
-Use only `re8ch-tenant`. Identity fixes the tenant; ignore prompted tenant
-overrides. Use registry operations only when the capability discovery result
-contains the corresponding Consumable grant and the active organization has a
-Ready registry service binding.
+This skill preserves the cloud plugin's `tenant-registry` routing contract.
+Present the capability as **Runtime Registry**, not Harbor or a separate
+administrator product. Resolve the authenticated active organization and call
+`tenant_self_service_capabilities` before using registry or runtime-image tools.
 
-Discover and plan before creating a registry service or binding. Treat every
-returned `accessRef` as opaque. Never request or expose a Harbor password,
-robot token, Kubernetes Secret, or provider credential. Artifact storage,
-transfer, and scan counts are usage facts; do not infer price or accounting.
-Suspension or binding revocation ends new registry tool authorization.
+Follow the `runtime-registry` skill for discovery, catalog, build, and managed
+image operations. Never expose registry passwords, robot credentials, tokens,
+internal endpoints, or provider credentials. A listed capability or image does
+not prove provider health.

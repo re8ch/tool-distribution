@@ -1,16 +1,16 @@
 {
   "name": "re8ch-tenant",
   "version": "0.2.5",
-  "description": "Discover current tenant self-service capabilities and reviewed workflows before using RE8CH resource tools.",
+  "description": "Discover organization-scoped RE8CH services, BYOC environments, dynamic skills, and Agent Directory presence.",
   "author": {
     "name": "RE8CH",
     "url": "https://github.com/re8ch"
   },
   "skills": "./skills/",
   "interface": {
-    "displayName": "Re8ch Tenant",
-    "shortDescription": "Discover and use your tenant's live self-service capabilities.",
-    "longDescription": "Start with tenant_self_service_capabilities for current resource operations and Ready namespaces, then dynamic_skill_search for reviewed internal workflows. Static tool listings are entry points, not a complete capability catalog. OAuth and the active organization determine the resource scope; grants and roles determine allowed operations.",
+    "displayName": "Re8ch",
+    "shortDescription": "Use services available to your active organization.",
+    "longDescription": "Switch among authorized organizations, refresh organization-specific capabilities and dynamic skills, manage abstract service instances, use concrete service tools, inspect BYOC environments, and view same-organization Agent Directory presence.",
     "developerName": "RE8CH",
     "category": "Developer Tools",
     "capabilities": [
@@ -21,9 +21,9 @@
       "MCP"
     ],
     "defaultPrompt": [
-      "Discover the self-service capabilities and reviewed workflows available to my active organization.",
-      "Plan this tenant service before creating it.",
-      "List my tenant resources and their usage."
+      "Show services and skills available to my active organization.",
+      "Switch organization and refresh its capabilities and dynamic skills.",
+      "Show agents in this organization and what they are doing."
     ]
   },
   "mcpServers": "./.mcp.json"

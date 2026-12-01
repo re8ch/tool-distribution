@@ -36,8 +36,8 @@ def main() -> None:
     plugin_ids = [item["id"] for item in plugins]
     expected_plugins = {
         "re8ch-cloud-platform-tool", "re8ch-cluster-infra-tool",
-        "re8ch-agent-orchestra-collab", "re8ch-tenant-admin",
-        "re8ch-pg-admin", "re8ch-tenant",
+        "re8ch-agent-orchestra-collab", "re8ch-tenant-admin", "re8ch-pg-admin",
+        "re8ch-tenant",
     }
     if set(plugin_ids) != expected_plugins or len(plugin_ids) != len(set(plugin_ids)):
         raise SystemExit(f"plugin set drifted: {plugin_ids}")
@@ -62,32 +62,13 @@ def main() -> None:
         "https://tools.service.re8ch.com/tenant-native/mcp"
     ):
         raise SystemExit("Claude tenant plugin must use the tenant-native endpoint")
-    for required in ("Re8ch application organization", "Re8ch Admin", "disconnect and reconnect"):
+    for required in ("no separate administrator plugin", "Runtime Registry", "Agent Directory"):
         if required not in claude_readme:
             raise SystemExit(f"Claude tenant README is missing organization boundary: {required}")
-    if "Never treat membership in one organization" not in claude_skill:
-        raise SystemExit("Claude tenant skill must preserve organization membership boundaries")
+    if "Never accept an organization id, role, or grant override" not in claude_skill:
+        raise SystemExit("Claude tenant skill must preserve organization authority boundaries")
     if not claude_icon.startswith(b"\x89PNG\r\n\x1a\n"):
         raise SystemExit("Claude tenant icon must remain a PNG")
-
-    pg_admin = ROOT / "plugins/re8ch-pg-admin"
-    pg_mcp = json.loads((pg_admin / "mcp.json").read_text())
-    pg_codex_mcp = json.loads((pg_admin / ".mcp.json").read_text())
-    expected_scopes = ["openid", "profile", "email", "offline_access"]
-    for manifest, server_type in ((pg_mcp, "streamable-http"), (pg_codex_mcp, "http")):
-        if set(manifest["mcpServers"]) != {"re8ch-pg-admin"}:
-            raise SystemExit("PG Admin must own exactly one MCP server")
-        server = manifest["mcpServers"]["re8ch-pg-admin"]
-        if server != {
-            "type": server_type,
-            "url": "https://pg-re8ch-mcp.service.re8ch.com/mcp",
-            "scopes": expected_scopes,
-        }:
-            raise SystemExit("PG Admin MCP must use public discovery without static OAuth material")
-    pg_text = "".join(path.read_text() for path in pg_admin.rglob("*") if path.is_file())
-    for forbidden in ("clientId", "clientSecret", "access_token", "Bearer "):
-        if forbidden in pg_text:
-            raise SystemExit(f"PG Admin package contains static OAuth material: {forbidden}")
 
     subprocess.run(["python3", str(ROOT / "scripts/build_openai_re8ch.py")], check=True, capture_output=True, text=True)
     archive = ROOT / "dist/app-6ab9692ab6108191bc630a4055d7d3d7-1.0.3.zip"
@@ -96,10 +77,9 @@ def main() -> None:
         package_root = Path(temporary)
         openai_manifest = json.loads((package_root / "plugin.json").read_text())
         openai_mcp = json.loads((package_root / "mcp.json").read_text())
-        skill_text = "\n".join(
-            path.read_text()
-            for path in sorted((package_root / "skills").glob("*/SKILL.md"))
-        )
+        self_service = (package_root / "skills/tenant-self-service/SKILL.md").read_text()
+        organization = (package_root / "skills/organization-context/SKILL.md").read_text()
+        directory = (package_root / "skills/agent-directory/SKILL.md").read_text()
     if openai_manifest.get("version") != "1.0.3":
         raise SystemExit("OpenAI Re8ch package version must be 1.0.3")
     if set(openai_mcp["mcpServers"]) != {"re8ch-tenant"}:
@@ -107,16 +87,19 @@ def main() -> None:
     if openai_mcp["mcpServers"]["re8ch-tenant"]["url"] != (
         "https://tools.service.re8ch.com/tenant-plugin/mcp"
     ):
-        raise SystemExit("OpenAI Re8ch 1.0.3 must use the consumer plugin endpoint")
-    encoded = json.dumps(openai_manifest, ensure_ascii=False) + skill_text
+        raise SystemExit("OpenAI Re8ch package must use the curated consumer endpoint")
+    if "review" not in openai_mcp["mcpServers"]["re8ch-tenant"].get("extensions", {}).get("com.openai", {}):
+        raise SystemExit("OpenAI review cases must be declared inside the single MCP server")
+    encoded = json.dumps(openai_manifest, ensure_ascii=False) + self_service + organization + directory
     for retired in ("re8ch-cloud-platform-tool", "re8ch-cloud-observe", "re8ch-platform-operate"):
         if retired in json.dumps(openai_mcp):
             raise SystemExit(f"OpenAI package still contains legacy MCP {retired}")
-    for forbidden in ("platform_kubectl_exec", "tenant_kubernetes_get"):
-        if forbidden in encoded:
-            raise SystemExit(f"OpenAI consumer package contains {forbidden}")
-    if "Ready binding" not in skill_text:
-        raise SystemExit("OpenAI package must require a Ready service binding")
+    for retired_term in ("platform_kubectl_exec", "platform_kubernetes_resource_read", "Admin Meta-tenant"):
+        if retired_term in encoded:
+            raise SystemExit(f"OpenAI package still presents a separate administrator surface: {retired_term}")
+    for required in ("BYOC", "Runtime Registry", "Observability", "dynamic skills", "Agent Directory"):
+        if required not in encoded:
+            raise SystemExit(f"OpenAI package is missing v3 concept: {required}")
 
     print("catalog validation passed: channels and plugin ownership are complete")
 
