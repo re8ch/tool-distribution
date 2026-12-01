@@ -61,7 +61,7 @@ def main() -> None:
         acceptance = json.loads(archive.read("review/acceptance.json"))
 
     assert manifest["name"] == APP_ID
-    assert manifest["version"] == VERSION == "1.0.4"
+    assert manifest["version"] == VERSION == "1.0.3"
     translations = manifest["extensions"]["com.openai"]["publication"]["translations"]
     assert set(translations) == EXPECTED_LANGUAGES
     assert skills == EXPECTED_SKILLS

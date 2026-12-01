@@ -11,7 +11,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "1.0.4"
+VERSION = "1.0.3"
 APP_ID = "app-6ab9692ab6108191bc630a4055d7d3d7"
 SOURCE = ROOT / "plugins/re8ch-tenant"
 DIST = ROOT / "dist"
