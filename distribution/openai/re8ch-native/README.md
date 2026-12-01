@@ -23,3 +23,5 @@ Publish only the two manifests and changed skill in a ZIP overlay, using the exa
 current release ID as the concurrency guard. Preserve audience, identity and MCP
 configuration. Record publication and client-listing evidence in Issue #27.
 
+
+Agent session bootstrap uses the published human-admin-only `platform_agent_session_bootstrap` operation, exact Agent/Cube targets and private metadata-only custody receipts.
