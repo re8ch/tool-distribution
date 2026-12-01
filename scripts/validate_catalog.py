@@ -7,6 +7,8 @@ import tempfile
 import zipfile
 from pathlib import Path
 
+from build_openai_re8ch import APP_ID, VERSION
+
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = json.loads((ROOT / "docs/catalog.json").read_text())
@@ -71,7 +73,7 @@ def main() -> None:
         raise SystemExit("Claude tenant icon must remain a PNG")
 
     subprocess.run(["python3", str(ROOT / "scripts/build_openai_re8ch.py")], check=True, capture_output=True, text=True)
-    archive = ROOT / "dist/app-6ab9692ab6108191bc630a4055d7d3d7-1.0.3.zip"
+    archive = ROOT / f"dist/{APP_ID}-{VERSION}.zip"
     with tempfile.TemporaryDirectory() as temporary, zipfile.ZipFile(archive) as package:
         package.extractall(temporary)
         package_root = Path(temporary)
@@ -80,8 +82,8 @@ def main() -> None:
         self_service = (package_root / "skills/tenant-self-service/SKILL.md").read_text()
         organization = (package_root / "skills/organization-context/SKILL.md").read_text()
         directory = (package_root / "skills/agent-directory/SKILL.md").read_text()
-    if openai_manifest.get("version") != "1.0.3":
-        raise SystemExit("OpenAI Re8ch package version must be 1.0.3")
+    if openai_manifest.get("version") != VERSION:
+        raise SystemExit(f"OpenAI Re8ch package version must be {VERSION}")
     if set(openai_mcp["mcpServers"]) != {"re8ch-tenant"}:
         raise SystemExit("OpenAI Re8ch package must use only the unified tenant MCP")
     if openai_mcp["mcpServers"]["re8ch-tenant"]["url"] != (
