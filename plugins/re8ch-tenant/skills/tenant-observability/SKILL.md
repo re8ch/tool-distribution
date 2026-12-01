@@ -1,17 +1,16 @@
 ---
 name: tenant-observability
-description: Use observability capabilities granted to the authenticated RE8CH tenant.
+description: Use Observability or Monitoring capabilities granted to the active RE8CH organization.
 ---
 
-# Tenant Observability
+# Observability and Monitoring
 
-Use only `re8ch-tenant`. Require an observability Catalog grant and a Ready
-service binding owned by the active organization. Discover the class with
-`service_catalog_list`, inspect the instance with `service_instance_get`, and
-confirm its binding with `service_binding_list` before using monitoring tools.
-Query or manage only organizations, folders,
-datasources, dashboards, metrics, and logs returned for the authenticated
-tenant. Never request Grafana API keys, datasource passwords, or Victoria
-backend credentials. Do not call Grafana admin, Victoria, Kubernetes, or a
-tenant-specific proxy directly. Suspension or binding revocation ends new
-tool authorization.
+Use only `re8ch-tenant`. Query or manage only organizations, folders,
+datasources, dashboards, metrics, traces, and logs returned for the active
+organization. Keep generic service-instance lifecycle separate from concrete
+monitoring and observability tools.
+
+Call the service Observability or Monitoring in user-facing responses; Grafana
+and Victoria are implementation providers. Never request provider API keys,
+datasource passwords, or backend credentials. Do not call provider admin APIs,
+Kubernetes, or a tenant-specific proxy directly.

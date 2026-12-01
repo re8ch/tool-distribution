@@ -32,8 +32,9 @@
     },
     {
       "name": "re8ch-tenant",
+      "displayName": "Re8ch",
       "source": "./plugins/re8ch-tenant",
-      "description": "Use tenant-scoped RE8CH cloud capabilities through OAuth."
+      "description": "Use organization-scoped Re8ch cloud capabilities through OAuth."
     }
   ]
 }

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "re8ch",
+  "displayName": "Re8ch",
+  "version": "1.0.3",
+  "description": "Discover and use organization-scoped Re8ch services, BYOC environments, monitoring, registries, dynamic skills, and agents.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Show my active Re8ch organization and available capabilities",
+    "List same-organization agents and their current status",
+    "Check monitoring health for my active organization"
+  ],
+  "author": {
+    "name": "RE8CH",
+    "url": "https://github.com/re8ch"
+  },
+  "homepage": "https://re8ch.github.io/tool-distribution/",
+  "repository": "https://github.com/re8ch/tool-distribution",
+  "license": "Apache-2.0",
+  "keywords": [
+    "re8ch",
+    "cloud",
+    "byoc",
+    "monitoring",
+    "registry",
+    "agents"
+  ]
+}

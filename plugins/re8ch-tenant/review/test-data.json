@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Sanitized deterministic fixtures for official plugin review; not production state.",
+  "organizations": [
+    {
+      "tenantRef": "example-org",
+      "displayName": "Example Organization",
+      "kind": "enterprise",
+      "role": "operator",
+      "active": true
+    },
+    {
+      "tenantRef": "personal-example",
+      "displayName": "Personal",
+      "kind": "personal",
+      "role": "admin",
+      "active": false
+    }
+  ],
+  "capabilities": {
+    "tenantRef": "example-org",
+    "byocAllowed": true,
+    "capabilities": [
+      {
+        "id": "byoc",
+        "canRead": true,
+        "canWrite": false,
+        "tools": ["byoc_connection_list"]
+      },
+      {
+        "id": "observability",
+        "canRead": true,
+        "canWrite": false,
+        "tools": ["monitoring_catalog"]
+      },
+      {
+        "id": "runtime-registry",
+        "canRead": true,
+        "canWrite": false,
+        "tools": ["runtime_image_catalog"]
+      }
+    ],
+    "grantedConsumables": [
+      {
+        "consumableRef": "observability.grafana.v1",
+        "lifecycle": "Active",
+        "roleRef": "viewer"
+      },
+      {
+        "consumableRef": "registry.harbor.v1",
+        "lifecycle": "Active",
+        "roleRef": "viewer"
+      }
+    ]
+  },
+  "agentDirectory": {
+    "organizationRef": "example-org",
+    "agents": [
+      {
+        "agentRef": "example-coordinator",
+        "displayName": "Coordinator",
+        "roleTitle": "Coordination",
+        "state": "working",
+        "activityCategory": "coordination",
+        "statusStartedAt": "2026-01-01T00:00:00Z",
+        "heartbeatAt": "2026-01-01T00:01:00Z",
+        "avatarUrl": null,
+        "publicStatusUrl": null,
+        "publicWorkUrl": null
+      },
+      {
+        "agentRef": "example-reviewer",
+        "displayName": "Reviewer",
+        "roleTitle": "Review",
+        "state": "offline",
+        "activityCategory": "none",
+        "statusStartedAt": "2026-01-01T00:00:00Z",
+        "heartbeatAt": null,
+        "avatarUrl": null,
+        "publicStatusUrl": null,
+        "publicWorkUrl": null
+      }
+    ]
+  },
+  "emptyStates": {
+    "dynamicSkills": {"tenantRef": "example-org", "matches": []},
+    "serviceInstances": [],
+    "serviceBindings": [],
+    "usage": []
+  }
+}

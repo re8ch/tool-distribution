@@ -6,8 +6,8 @@ Public, machine-readable distribution catalog for RE8CH platform tools.
 - Catalog JSON: <https://re8ch.github.io/tool-distribution/catalog.json>
 
 The catalog describes direct MCP endpoints and distribution state across
-ChatGPT, ChatGPT Work, Codex, Claude, Claude Code, Cowork, Cursor, WorkBuddy,
-Coze and Doubao. Every channel is classified as self-service, official-review,
+ChatGPT, ChatGPT Work, Codex, Claude, Claude Code, Cowork, Cursor, Antigravity,
+Gemini, WorkBuddy, Coze and Doubao. Every channel is classified as self-service, official-review,
 or unavailable so a packaged integration is never confused with vendor
 approval. The public Git source contains the installable plugin files. OAuth and server-side roles control access to the tools.
 
@@ -39,3 +39,17 @@ The protected PostgreSQL administration resource is packaged separately as
 resource and does not embed a token, client secret or static OAuth client.
 
 WorkBuddy connector bundles are in [`distribution/workbuddy/`](distribution/workbuddy/).
+
+Antigravity and Gemini use the native manifest and MCP configuration in
+[`plugins/re8ch-tenant/`](plugins/re8ch-tenant/). Validate and install it with:
+
+```sh
+python3 scripts/build_antigravity_re8ch.py
+agy plugin validate --strict ./dist/re8ch-antigravity-1.0.3
+agy plugin install ./dist/re8ch-antigravity-1.0.3
+```
+
+The Doubao channel no longer accepts new publications through Coze as of
+2026-07-01. Existing Doubao publications are unaffected; the supported upgrade
+path for new deployments is the Coze custom MCP integration using the same
+tenant-native endpoint.
