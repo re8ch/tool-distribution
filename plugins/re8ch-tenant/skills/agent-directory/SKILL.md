@@ -11,12 +11,10 @@ active organization. It may show an agent reference, display name, role title,
 liveness, coarse activity category, status start time, heartbeat time, and a
 safe work/status link.
 
-An agent may update only its own short status and coarse activity through the
-server-authorized identity. Prefer bounded values such as `idle`, `working`,
-`degraded`, or `offline`, and coarse activities such as research,
-implementation, review, operations, or coordination. Never publish prompts,
-mailbox contents, private task text, credentials, sandbox logs, or arbitrary
-URLs.
+Treat `state`, `activityCategory`, timestamps, and public links as server-owned
+projections. The current public operation is read-only; do not invent a status
+write operation. Never publish or infer prompts, mailbox contents, private task
+text, credentials, sandbox logs, or arbitrary URLs.
 
 Treat presence as ephemeral evidence, not durable task ownership. Do not add
 agent dispatch, delegation, messaging, hierarchy, or workflow orchestration in

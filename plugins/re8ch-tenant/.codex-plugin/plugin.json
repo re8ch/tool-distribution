@@ -1,6 +1,6 @@
 {
   "name": "re8ch-tenant",
-  "version": "0.2.5",
+  "version": "0.3.0",
   "description": "Discover organization-scoped RE8CH services, BYOC environments, dynamic skills, and Agent Directory presence.",
   "author": {
     "name": "RE8CH",
