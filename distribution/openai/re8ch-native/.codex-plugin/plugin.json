@@ -1,0 +1,63 @@
+{
+  "interface": {
+    "capabilities": [
+      "Read",
+      "Write",
+      "OAuth",
+      "MCP"
+    ],
+    "category": "Developer Tools",
+    "composerIcon": "./assets/logo.svg",
+    "composerIconDark": "./assets/logo-dark.svg",
+    "defaultPrompt": [
+      "Show the capabilities available to my active RE8CH organization.",
+      "Switch organization and refresh the skills available there.",
+      "Show agents in this organization and what they are doing."
+    ],
+    "developerName": "Re8ch",
+    "displayName": "Re8ch",
+    "logo": "./assets/logo.svg",
+    "logoDark": "./assets/logo-dark.svg",
+    "longDescription": "Discover and manage services available to the active RE8CH organization. Organization membership and grants determine the visible capabilities. BYOC presents single- and multi-cluster environments without exposing Kubernetes as a top-level product, and organization-scoped skills refresh after an organization switch.",
+    "privacyPolicyURL": "https://re8ch.github.io/tool-distribution/privacy.html",
+    "shortDescription": "Manage your RE8CH services",
+    "supportURL": "https://github.com/re8ch/tool-distribution/issues",
+    "termsOfServiceURL": "https://re8ch.github.io/tool-distribution/terms.html",
+    "websiteURL": "https://re8ch.github.io/tool-distribution/"
+  },
+  "extensions": {
+    "com.openai": {
+      "publication": {
+        "release_notes": "Uses one organization-aware RE8CH MCP connection. Kubernetes is presented through BYOC, product names are normalized to Observability and Runtime Registry, dynamic skills refresh after organization changes, and the first Agent Directory surface adds organization-scoped liveness and coarse work status.",
+        "translations": {
+          "ja-JP": {
+            "description": "現在の組織に応じてサービスを管理し、BYOC環境を利用します。組織切替後は動的スキルを更新します。",
+            "subtitle": "RE8CHサービスを管理"
+          },
+          "zh-CN": {
+            "description": "按当前组织发现和管理服务；通过 BYOC 使用单集群或多集群环境，并在切换组织后刷新动态技能。",
+            "subtitle": "管理您的 RE8CH 服务"
+          },
+          "zh-TW": {
+            "description": "依目前組織探索和管理服務；透過 BYOC 使用單叢集或多叢集環境，並在切換組織後重新整理動態技能。",
+            "subtitle": "管理您的 RE8CH 服務"
+          }
+        }
+      }
+    }
+  },
+  "name": "app-6ab9692ab6108191bc630a4055d7d3d7",
+  "version": "1.0.5",
+  "description": "Discover and manage services available to the active RE8CH organization. Organization membership and grants determine the visible capabilities. BYOC presents single- and multi-cluster environments without exposing Kubernetes as a top-level product, and organization-scoped skills refresh after an organization switch.",
+  "author": {
+    "name": "Re8ch",
+    "email": "business@re8ch.com",
+    "url": "https://re8ch.github.io/tool-distribution/"
+  },
+  "keywords": [],
+  "homepage": "https://re8ch.github.io/tool-distribution/",
+  "repository": "https://github.com/re8ch/tool-distribution",
+  "skills": "./skills",
+  "mcpServers": "./.mcp.json"
+}
+
