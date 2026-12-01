@@ -75,14 +75,14 @@ def manifest() -> dict:
                 "privacyPolicyURL": "https://re8ch.github.io/tool-distribution/privacy.html",
                 "termsOfServiceURL": "https://re8ch.github.io/tool-distribution/terms.html",
                 "defaultPrompt": [
-                    "Show the services, tools and reviewed skills available to my active RE8CH organization, including BYOC, Monitoring, Runtime Registry and Database capabilities.",
+                    "Show services, tools and reviewed skills for my active RE8CH organization, including BYOC, Monitoring and Runtime Registry.",
                     "Switch organization and refresh its capabilities, tools and dynamic skills.",
-                    "Show the agents in this organization and their public liveness and activity.",
+                    "Show agents in this organization and their public liveness and activity.",
                 ],
-                "logo": "./assets/logo.svg",
-                "composerIcon": "./assets/logo.svg",
-                "logoDark": "./assets/logo-dark.svg",
-                "composerIconDark": "./assets/logo-dark.svg",
+                "logo": "./assets/logo-no-edge.png",
+                "composerIcon": "./assets/logo-no-edge.png",
+                "logoDark": "./assets/logo-no-edge.png",
+                "composerIconDark": "./assets/logo-no-edge.png",
             },
             "publication": {
                 "release_notes": (
@@ -109,10 +109,6 @@ def manifest() -> dict:
     }
 
 
-def svg(fill: str) -> str:
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Re8ch"><rect width="128" height="128" rx="24" fill="{fill}"/><path d="M30 30h38c22 0 34 11 34 29 0 13-7 22-19 26l22 13H82L63 87H51v11H30V30zm21 18v22h16c9 0 14-4 14-11s-5-11-14-11H51z" fill="#33d6a6"/></svg>'''
-
-
 def write_tree(target: Path) -> None:
     (target / "assets").mkdir(parents=True)
     (target / "review").mkdir()
@@ -127,8 +123,7 @@ def write_tree(target: Path) -> None:
         }},
     }
     (target / "mcp.json").write_text(json.dumps(mcp, indent=2) + "\n")
-    (target / "assets/logo.svg").write_text(svg("#081a2a") + "\n")
-    (target / "assets/logo-dark.svg").write_text(svg("#e9fff8") + "\n")
+    shutil.copyfile(ROOT / "docs/logo-no-edge.png", target / "assets/logo-no-edge.png")
     for fixture in sorted((SOURCE / "review").glob("*.json")):
         shutil.copyfile(fixture, target / "review" / fixture.name)
     for skill in sorted((SOURCE / "skills").glob("*/SKILL.md")):

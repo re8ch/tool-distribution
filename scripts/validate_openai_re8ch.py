@@ -62,11 +62,16 @@ def main() -> None:
 
     assert manifest["name"] == APP_ID
     assert manifest["version"] == VERSION == "1.0.3"
-    assert 1 <= len(manifest["extensions"]["com.openai"]["interface"]["defaultPrompt"]) <= 3
+    prompts = manifest["extensions"]["com.openai"]["interface"]["defaultPrompt"]
+    assert 1 <= len(prompts) <= 3
+    assert all(len(prompt) <= 128 for prompt in prompts)
+    interface = manifest["extensions"]["com.openai"]["interface"]
+    assert {interface[key] for key in ("logo", "composerIcon", "logoDark", "composerIconDark")} == {"./assets/logo-no-edge.png"}
     translations = manifest["extensions"]["com.openai"]["publication"]["translations"]
     assert set(translations) == EXPECTED_LANGUAGES
     assert skills == EXPECTED_SKILLS
     assert {"review/test-data.json", "review/acceptance.json"} <= names
+    assert "assets/logo-no-edge.png" in names
     assert "skills/platform-admin/SKILL.md" not in names
     server = mcp["mcpServers"]["re8ch-tenant"]
     assert server["type"] == "streamable-http"
