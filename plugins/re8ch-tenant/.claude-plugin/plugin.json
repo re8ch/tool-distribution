@@ -1,8 +1,9 @@
 {
   "name": "re8ch-tenant",
-  "version": "0.2.4",
-  "description": "Sign in with a Re8ch tenant or Re8ch Admin account, discover current capabilities, and use only the RE8CH tools authorized for that session.",
-  "icon": ".claude-plugin/icon.png",
+  "displayName": "Re8ch",
+  "version": "0.3.0",
+  "description": "Discover organization-scoped Re8ch services, BYOC environments, Monitoring, Runtime Registry, dynamic skills, and Agent Directory presence.",
+  "icon": "./.claude-plugin/icon.png",
   "privacyPolicyUrl": "https://re8ch.github.io/tool-distribution/privacy.html",
   "author": {
     "name": "RE8CH",

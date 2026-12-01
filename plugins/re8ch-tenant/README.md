@@ -27,3 +27,14 @@ Secret values.
 
 See the [RE8CH privacy notice](https://re8ch.github.io/tool-distribution/privacy.html)
 for processing and retention details.
+
+## Platform installation
+
+- Claude and Claude Code load `.claude-plugin/plugin.json` and `.mcp.json`.
+- Antigravity and Gemini load `.antigravity-plugin/plugin.json` and
+  `mcp_config.json`. Browser sign-in uses the same OAuth-protected remote MCP;
+  the OAuth provider must allow `https://antigravity.google.com/oauth/callback`.
+
+The public product name is **Re8ch** on every platform. The historical
+`re8ch-tenant` identifier remains only where changing it would create a new
+listing or break installed clients.

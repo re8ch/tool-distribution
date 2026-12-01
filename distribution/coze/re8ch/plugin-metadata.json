@@ -1,0 +1,14 @@
+{
+  "name": "Re8ch",
+  "version": "1.0.3",
+  "summary": "发现并使用当前组织获准的 Re8ch 服务、BYOC、监控、运行时镜像仓库、动态 Skill 和 Agent Directory。",
+  "description": "Re8ch 通过同一个 OAuth 保护的远程 MCP，按当前组织、成员身份、授权和服务就绪状态动态发布工具。切换组织后必须重新发现能力和 Skill。",
+  "type": "MCP",
+  "url": "https://tools.service.re8ch.com/tenant-native/mcp",
+  "authorization": {
+    "mode": "OAuth standard",
+    "scopes": "openid profile email offline_access",
+    "discovery": "https://tools.service.re8ch.com/.well-known/oauth-protected-resource/tenant-native/mcp"
+  },
+  "icon": "../../../plugins/re8ch-tenant/.claude-plugin/icon.png"
+}

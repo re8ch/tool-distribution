@@ -13,6 +13,7 @@ from build_openai_re8ch import APP_ID, VERSION
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = json.loads((ROOT / "docs/catalog.json").read_text())
 CLAUDE_TENANT = ROOT / "plugins/re8ch-tenant"
+COZE_RE8CH = ROOT / "distribution/coze/re8ch"
 
 
 def main() -> None:
@@ -23,7 +24,8 @@ def main() -> None:
     required_channels = {
         "openai-private", "openai-public", "anthropic-custom-connector",
         "anthropic-private-plugin", "anthropic-public", "cursor-team",
-        "cursor-public", "workbuddy", "coze-custom", "coze-team-store", "doubao",
+        "cursor-public", "antigravity", "workbuddy", "coze-custom",
+        "coze-team-store", "doubao",
     }
     if set(channel_ids) != required_channels or len(channel_ids) != len(set(channel_ids)):
         raise SystemExit(f"channel set drifted: {channel_ids}")
@@ -58,8 +60,17 @@ def main() -> None:
     claude_skill = (CLAUDE_TENANT / "skills/tenant-self-service/SKILL.md").read_text()
     claude_icon = (CLAUDE_TENANT / ".claude-plugin/icon.png").read_bytes()
 
-    if claude_manifest.get("version") != "0.2.4":
-        raise SystemExit("Claude tenant plugin version must be 0.2.4")
+    if claude_manifest.get("version") != "0.3.0":
+        raise SystemExit("Claude tenant plugin version must be 0.3.0")
+    if claude_manifest.get("displayName") != "Re8ch":
+        raise SystemExit("Claude tenant plugin display name must be Re8ch")
+    claude_server = claude_mcp["mcpServers"]["re8ch-tenant"]
+    allowed_claude_server_keys = {"type", "url", "headers", "headersHelper", "oauth"}
+    unknown_claude_server_keys = set(claude_server) - allowed_claude_server_keys
+    if unknown_claude_server_keys:
+        raise SystemExit(
+            f"Claude tenant MCP contains unsupported fields: {sorted(unknown_claude_server_keys)}"
+        )
     if claude_mcp["mcpServers"]["re8ch-tenant"]["url"] != (
         "https://tools.service.re8ch.com/tenant-native/mcp"
     ):
@@ -71,6 +82,46 @@ def main() -> None:
         raise SystemExit("Claude tenant skill must preserve organization authority boundaries")
     if not claude_icon.startswith(b"\x89PNG\r\n\x1a\n"):
         raise SystemExit("Claude tenant icon must remain a PNG")
+
+    antigravity_manifest = json.loads(
+        (CLAUDE_TENANT / ".antigravity-plugin/plugin.json").read_text()
+    )
+    antigravity_mcp = json.loads((CLAUDE_TENANT / "mcp_config.json").read_text())
+    if antigravity_manifest.get("name") != "re8ch":
+        raise SystemExit("Antigravity plugin name must be re8ch")
+    if antigravity_manifest.get("displayName") != "Re8ch":
+        raise SystemExit("Antigravity display name must be Re8ch")
+    if antigravity_manifest.get("version") != VERSION:
+        raise SystemExit(f"Antigravity plugin version must be {VERSION}")
+    antigravity_server = antigravity_mcp["mcpServers"]["tenant"]
+    if antigravity_server.get("url") != "https://tools.service.re8ch.com/tenant-native/mcp":
+        raise SystemExit("Antigravity plugin must use the unified tenant endpoint")
+    if "oauth" not in antigravity_server:
+        raise SystemExit("Antigravity plugin must use browser OAuth")
+    antigravity_logo = CLAUDE_TENANT / antigravity_manifest["logo"]
+    if not antigravity_logo.is_file():
+        raise SystemExit("Antigravity plugin logo must be bundled")
+    subprocess.run(
+        ["python3", str(ROOT / "scripts/build_antigravity_re8ch.py")],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    antigravity_archive = ROOT / f"dist/re8ch-antigravity-{VERSION}.zip"
+    with zipfile.ZipFile(antigravity_archive) as package:
+        names = set(package.namelist())
+    for required in ("plugin.json", "mcp_config.json", "assets/logo.svg"):
+        if required not in names:
+            raise SystemExit(f"Antigravity bundle is missing {required}")
+    for forbidden in (".mcp.json", ".claude-plugin/plugin.json"):
+        if forbidden in names:
+            raise SystemExit(f"Antigravity bundle contains provider file {forbidden}")
+
+    coze_metadata = json.loads((COZE_RE8CH / "plugin-metadata.json").read_text())
+    if coze_metadata.get("version") != VERSION:
+        raise SystemExit(f"Coze Re8ch metadata version must be {VERSION}")
+    if coze_metadata.get("url") != "https://tools.service.re8ch.com/tenant-native/mcp":
+        raise SystemExit("Coze Re8ch metadata must use the unified tenant endpoint")
 
     subprocess.run(["python3", str(ROOT / "scripts/build_openai_re8ch.py")], check=True, capture_output=True, text=True)
     archive = ROOT / f"dist/{APP_ID}-{VERSION}.zip"
