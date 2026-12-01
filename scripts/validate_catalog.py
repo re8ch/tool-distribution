@@ -85,9 +85,9 @@ def main() -> None:
     if set(openai_mcp["mcpServers"]) != {"re8ch-tenant"}:
         raise SystemExit("OpenAI Re8ch package must use only the unified tenant MCP")
     if openai_mcp["mcpServers"]["re8ch-tenant"]["url"] != (
-        "https://tools.service.re8ch.com/tenant-plugin/mcp"
+        "https://tools.service.re8ch.com/tenant-native/mcp"
     ):
-        raise SystemExit("OpenAI Re8ch package must use the curated consumer endpoint")
+        raise SystemExit("OpenAI Re8ch package must use the unified tenant endpoint")
     if "review" not in openai_mcp["mcpServers"]["re8ch-tenant"].get("extensions", {}).get("com.openai", {}):
         raise SystemExit("OpenAI review cases must be declared inside the single MCP server")
     encoded = json.dumps(openai_manifest, ensure_ascii=False) + self_service + organization + directory

@@ -66,7 +66,7 @@ def main() -> None:
     assert "skills/platform-admin/SKILL.md" not in names
     server = mcp["mcpServers"]["re8ch-tenant"]
     assert server["type"] == "streamable-http"
-    assert server["url"] == "https://tools.service.re8ch.com/tenant-plugin/mcp"
+    assert server["url"] == "https://tools.service.re8ch.com/tenant-native/mcp"
     review = server["extensions"]["com.openai"]["review"]
     assert review["testCases"] and review["negativeTestCases"]
     for marker in FORBIDDEN_TOOL_MARKERS:

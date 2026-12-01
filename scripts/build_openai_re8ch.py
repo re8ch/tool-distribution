@@ -135,7 +135,7 @@ def write_tree(target: Path) -> None:
         "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
         "mcpServers": {"re8ch-tenant": {
             "type": "streamable-http",
-            "url": "https://tools.service.re8ch.com/tenant-plugin/mcp",
+            "url": "https://tools.service.re8ch.com/tenant-native/mcp",
             "extensions": {"com.openai": {"review": mcp_review()}},
         }},
     }
