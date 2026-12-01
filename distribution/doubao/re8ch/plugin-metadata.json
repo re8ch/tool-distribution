@@ -1,0 +1,14 @@
+{
+  "name": "Re8ch",
+  "version": "1.0.3",
+  "description": "连接当前组织获准的 Re8ch 服务，使用 BYOC、可观测性、运行时镜像仓库、动态 Skill 和 Agent Directory。",
+  "privacy_policy_url": "https://re8ch.github.io/tool-distribution/privacy.html",
+  "terms_of_service_url": "https://re8ch.github.io/tool-distribution/terms.html",
+  "support_url": "https://github.com/re8ch/tool-distribution/issues",
+  "mcp_url": "https://tools.service.re8ch.com/tenant-native/mcp",
+  "authorization": {
+    "mode": "OAuth 2.1 dynamic client registration",
+    "scopes": "openid profile email offline_access"
+  },
+  "icon": "icon-672.jpg"
+}
