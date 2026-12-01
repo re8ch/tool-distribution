@@ -15,6 +15,7 @@ EXPECTED_LANGUAGES = {
     "fr-FR", "de-DE", "pt-BR", "it-IT", "ar-SA",
 }
 EXPECTED_SKILLS = {
+    "agent-directory", "organization-context", "runtime-registry",
     "tenant-byoc", "tenant-database", "tenant-observability",
     "tenant-registry", "tenant-self-service", "tenant-ssh-broker",
 }
@@ -64,10 +65,10 @@ def main() -> None:
     assert skills == EXPECTED_SKILLS
     assert "skills/platform-admin/SKILL.md" not in names
     server = mcp["mcpServers"]["re8ch-tenant"]
-    assert server == {
-        "type": "streamable-http",
-        "url": "https://tools.service.re8ch.com/tenant-plugin/mcp",
-    }
+    assert server["type"] == "streamable-http"
+    assert server["url"] == "https://tools.service.re8ch.com/tenant-plugin/mcp"
+    review = server["extensions"]["com.openai"]["review"]
+    assert review["testCases"] and review["negativeTestCases"]
     for marker in FORBIDDEN_TOOL_MARKERS:
         assert marker not in text, f"consumer package exposes {marker}"
     for tool in EXPECTED_STALWART_TOOLS:
