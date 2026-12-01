@@ -47,7 +47,7 @@
     }
   },
   "name": "app-6ab9692ab6108191bc630a4055d7d3d7",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "description": "Discover and manage services available to the active RE8CH organization. Organization membership and grants determine the visible capabilities. BYOC presents single- and multi-cluster environments without exposing Kubernetes as a top-level product, and organization-scoped skills refresh after an organization switch.",
   "author": {
     "name": "Re8ch",
