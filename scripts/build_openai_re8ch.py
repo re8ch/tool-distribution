@@ -75,10 +75,9 @@ def manifest() -> dict:
                 "privacyPolicyURL": "https://re8ch.github.io/tool-distribution/privacy.html",
                 "termsOfServiceURL": "https://re8ch.github.io/tool-distribution/terms.html",
                 "defaultPrompt": [
-                    "Show the services, tools and reviewed skills available to my active RE8CH organization.",
+                    "Show the services, tools and reviewed skills available to my active RE8CH organization, including BYOC, Monitoring, Runtime Registry and Database capabilities.",
                     "Switch organization and refresh its capabilities, tools and dynamic skills.",
                     "Show the agents in this organization and their public liveness and activity.",
-                    "Show my organization's BYOC, Monitoring, Runtime Registry and Database capabilities.",
                 ],
                 "logo": "./assets/logo.svg",
                 "composerIcon": "./assets/logo.svg",
