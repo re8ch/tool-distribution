@@ -34,10 +34,13 @@ for processing and retention details.
 - Antigravity and Gemini load `.antigravity-plugin/plugin.json` and
   `mcp_config.json`. Browser sign-in uses the same OAuth-protected remote MCP;
   the OAuth provider must allow `https://antigravity.google.com/oauth/callback`.
-- Cursor loads `.cursor-plugin/plugin.json`, the shared `.mcp.json`, and the
-  `skills/` directory. Team administrators can import the repository through
-  `.cursor-plugin/marketplace.json`; installation never bypasses browser OAuth
-  or server-side organization grants.
+- Cursor loads `.cursor-plugin/plugin.json`, `.cursor-plugin/mcp.json`, and the
+  `skills/` directory. The Cursor-only descriptor contains only `type` and
+  `url`; Cursor discovers OAuth from the dedicated tenant-plugin resource
+  instead of consuming Claude-specific fields. Team administrators can import
+  the repository through `.cursor-plugin/marketplace.json`. Users must then
+  enable the plugin for the current workspace or profile and reload the window;
+  installation never bypasses browser OAuth or server-side organization grants.
 
 The public product name is **Re8ch** on every platform. The historical
 `re8ch-tenant` identifier remains only where changing it would create a new
