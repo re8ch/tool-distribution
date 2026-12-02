@@ -1,4 +1,4 @@
-import { defineAppConfig } from '@byted-doubao-apps/framework/config';
+import { defineAppConfig } from '@doubao-dev/framework/config';
 
 export default defineAppConfig({
   appId: 'db_app_9kIh7uE',

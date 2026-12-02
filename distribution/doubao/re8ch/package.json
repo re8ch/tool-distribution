@@ -11,11 +11,10 @@
     "build:release": "dbx build --release 1.0.3"
   },
   "dependencies": {
-    "@byted-doubao-apps/framework": "0.4.0",
-    "@byted-doubao-apps/template": "0.4.0"
+    "@doubao-dev/framework": "^0.4.0",
+    "@doubao-dev/template": "^0.4.0"
   },
   "devDependencies": {
-    "@byted-doubao-apps/kit": "0.4.0",
     "typescript": "6.0.3"
   }
 }

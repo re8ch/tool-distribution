@@ -1,3 +1,3 @@
-import { defineApp } from '@byted-doubao-apps/framework';
+import { defineApp } from '@doubao-dev/framework';
 
 export default defineApp({});
