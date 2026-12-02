@@ -83,7 +83,8 @@
       "entryClass": "self-service",
       "status": "package-ready",
       "integration": "Team marketplace",
-      "detail": "Teams and Enterprise admins can import plugin manifests from the public repository."
+      "detail": "Team and Enterprise admins can import the public Git repository. Cursor reads .cursor-plugin/marketplace.json and installs the Re8ch skills plus the OAuth-protected remote MCP connection.",
+      "documentation": "https://cursor.com/changelog/05-01-26"
     },
     {
       "id": "cursor-public",
@@ -93,10 +94,10 @@
         "Cursor CLI"
       ],
       "entryClass": "official-review",
-      "status": "blocked-private-source",
+      "status": "blocked-license-review",
       "integration": "Public marketplace submission",
-      "detail": "Cursor requires a public open-source repository and manual review; the administrative source repository is private.",
-      "documentation": "https://prod.cursor.com/docs/reference/plugins"
+      "detail": "The source repository and Cursor manifest are public, but Cursor requires a permissive open-source license and manual review. The packaged Re8ch skills remain proprietary, so public submission is blocked pending an approved licensing or package-boundary decision.",
+      "documentation": "https://cursor.com/marketplace-publisher-terms"
     },
     {
       "id": "antigravity",

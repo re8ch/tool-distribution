@@ -20,8 +20,8 @@ python3 scripts/validate_catalog.py
 ## Install plugins from one Git source
 
 Use `re8ch/tool-distribution` as the marketplace repository in Claude, Claude
-Code or Codex. The repository contains both `.claude-plugin/marketplace.json`
-and `.agents/plugins/marketplace.json`, with the same six plugin names.
+Code, Codex or Cursor. The repository contains provider-native marketplace
+manifests; each points to the reviewed plugin source for that provider.
 
 Claude Code:
 
@@ -33,6 +33,20 @@ claude plugin install re8ch-tenant@re8ch-tools
 Codex: add `https://github.com/re8ch/tool-distribution.git` as a Git-source
 plugin marketplace, then choose a plugin from `re8ch-tools`. Installing the
 files does not grant permission to operate RE8CH services.
+
+Cursor team marketplace: a Team or Enterprise administrator imports
+`https://github.com/re8ch/tool-distribution.git` as a Git marketplace and
+enables `re8ch-tenant`. Cursor reads `.cursor-plugin/marketplace.json`, then
+loads the plugin's skills and its single OAuth-protected remote MCP server.
+Installing or requiring the plugin does not grant a Re8ch organization role;
+the signed-in identity, organization membership and server-side grants remain
+authoritative.
+
+The same package is not yet eligible for Cursor's public marketplace. Cursor's
+publisher terms require a permissive open-source license, while the Re8ch
+skills remain proprietary. Public submission must wait for an approved
+licensing decision or a separately reviewed package boundary; do not represent
+the current package as open source.
 
 The protected PostgreSQL administration resource is packaged separately as
 `re8ch-pg-admin@re8ch-tools`. It discovers PG Identity OAuth from the MCP
