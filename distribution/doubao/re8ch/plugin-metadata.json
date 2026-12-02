@@ -5,10 +5,10 @@
   "privacy_policy_url": "https://re8ch.github.io/tool-distribution/privacy.html",
   "terms_of_service_url": "https://re8ch.github.io/tool-distribution/terms.html",
   "support_url": "https://github.com/re8ch/tool-distribution/issues",
-  "mcp_url": "https://tools.service.re8ch.com/tenant-native/mcp",
+  "mcp_url": "https://tools.service.re8ch.com/tenant-native/doubao/mcp",
   "authorization": {
-    "mode": "OAuth 2.1 dynamic client registration",
-    "scopes": "openid profile email offline_access"
+    "mode": "Doubao normal login adapter",
+    "identity_source": "Existing Re8ch account and active organization"
   },
   "icon": "icon-672.jpg"
 }

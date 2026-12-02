@@ -154,13 +154,59 @@ def main() -> None:
     doubao_metadata = json.loads((DOUBAO_RE8CH / "plugin-metadata.json").read_text())
     if doubao_metadata.get("version") != VERSION:
         raise SystemExit(f"Doubao Re8ch metadata version must be {VERSION}")
-    if doubao_metadata.get("mcp_url") != "https://tools.service.re8ch.com/tenant-native/mcp":
-        raise SystemExit("Doubao Re8ch metadata must use the unified tenant endpoint")
+    if doubao_metadata.get("mcp_url") != (
+        "https://tools.service.re8ch.com/tenant-native/doubao/mcp"
+    ):
+        raise SystemExit("Doubao Re8ch metadata must use the tenant-aware adapter")
     doubao_icon = DOUBAO_RE8CH / doubao_metadata["icon"]
     if not doubao_icon.is_file():
         raise SystemExit("Doubao Re8ch icon must be bundled")
     if doubao_icon.suffix.lower() != ".jpg":
         raise SystemExit("Doubao Re8ch icon must be an opaque JPEG")
+    doubao_manifest = (DOUBAO_RE8CH / "manifest.yaml").read_text()
+    doubao_package = json.loads((DOUBAO_RE8CH / "package.json").read_text())
+    doubao_skill = (DOUBAO_RE8CH / "skill/SKILL.md").read_text()
+    doubao_config = (DOUBAO_RE8CH / "src/app.config.ts").read_text()
+    doubao_widget = (
+        DOUBAO_RE8CH / "src/widgets/organization-summary/index.tsx"
+    ).read_text()
+    for required in (
+        "manifest_version: 2",
+        "app_key: db_app_9kIh7uE",
+        "end_point: https://tools.service.re8ch.com/tenant-native/doubao/mcp",
+        "protocol: Streamable",
+        "fetch_token_url: https://tools.service.re8ch.com/tenant-native/doubao/auth/fetch-token",
+        "refresh_token_url: https://tools.service.re8ch.com/tenant-native/doubao/auth/refresh-token",
+        "delete_userinfo_url: https://tools.service.re8ch.com/tenant-native/doubao/auth/delete-userinfo",
+        "login_type: normal",
+        "tenant_organization_context_list:",
+        "tenant_organization_context_select:",
+        "tenant_self_service_capabilities:",
+        "byoc_connection_list:",
+        "monitoring_catalog:",
+        "agent_directory_list:",
+        "dynamic_skill_search:",
+    ):
+        if required not in doubao_manifest:
+            raise SystemExit(f"Doubao manifest is missing {required}")
+    if doubao_package.get("version") != VERSION:
+        raise SystemExit(f"Doubao cloud build package version must be {VERSION}")
+    if doubao_package.get("scripts", {}).get("build:release") != (
+        f"dbx build --release {VERSION}"
+    ):
+        raise SystemExit("Doubao release build command must remain version-aligned")
+    for required in (
+        "tenant_organization_context_select",
+        "tenant_self_service_capabilities",
+        "dynamic_skill_search",
+        "Agent Directory",
+    ):
+        if required not in doubao_skill:
+            raise SystemExit(f"Doubao skill is missing organization contract: {required}")
+    if "appId: 'db_app_9kIh7uE'" not in doubao_config:
+        raise SystemExit("Doubao app config must use the registered draft AppID")
+    if "useViewData" not in doubao_widget:
+        raise SystemExit("Doubao Widget must consume platform-provided view data")
 
     subprocess.run(["python3", str(ROOT / "scripts/build_openai_re8ch.py")], check=True, capture_output=True, text=True)
     archive = ROOT / f"dist/{APP_ID}-{VERSION}.zip"

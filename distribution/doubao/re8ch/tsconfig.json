@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "allowJs": true,
+    "noImplicitThis": true,
+    "jsx": "react-jsx",
+    "jsxImportSource": "@byted-doubao-apps/framework",
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2020", "DOM"],
+    "paths": {
+      "@/*": ["./src/*"]
+    },
+    "types": ["@byted-doubao-apps/framework/types"]
+  },
+  "include": ["src"]
+}
