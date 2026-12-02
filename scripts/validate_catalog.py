@@ -13,6 +13,7 @@ from build_openai_re8ch import APP_ID, VERSION
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = json.loads((ROOT / "docs/catalog.json").read_text())
 CLAUDE_TENANT = ROOT / "plugins/re8ch-tenant"
+CURSOR_MARKETPLACE = ROOT / ".cursor-plugin/marketplace.json"
 COZE_RE8CH = ROOT / "distribution/coze/re8ch"
 
 
@@ -82,6 +83,41 @@ def main() -> None:
         raise SystemExit("Claude tenant skill must preserve organization authority boundaries")
     if not claude_icon.startswith(b"\x89PNG\r\n\x1a\n"):
         raise SystemExit("Claude tenant icon must remain a PNG")
+
+    cursor_marketplace = json.loads(CURSOR_MARKETPLACE.read_text())
+    if cursor_marketplace.get("name") != "re8ch-tools":
+        raise SystemExit("Cursor marketplace must preserve the re8ch-tools name")
+    cursor_entries = cursor_marketplace.get("plugins", [])
+    if cursor_entries != [{
+        "name": "re8ch-tenant",
+        "source": "./plugins/re8ch-tenant",
+        "description": (
+            "Discover and use organization-scoped Re8ch services through the "
+            "reviewed remote MCP endpoint."
+        ),
+    }]:
+        raise SystemExit("Cursor marketplace must expose only the tenant plugin")
+    cursor_manifest = json.loads(
+        (CLAUDE_TENANT / ".cursor-plugin/plugin.json").read_text()
+    )
+    if cursor_manifest.get("version") != "0.3.0":
+        raise SystemExit("Cursor tenant plugin version must be 0.3.0")
+    if cursor_manifest.get("displayName") != "Re8ch":
+        raise SystemExit("Cursor tenant plugin display name must be Re8ch")
+    if cursor_manifest.get("mcpServers") != "./.mcp.json":
+        raise SystemExit("Cursor tenant plugin must use the shared MCP manifest")
+    if cursor_manifest.get("skills") != "./skills/":
+        raise SystemExit("Cursor tenant plugin must bundle the reviewed skills")
+    if "license" in cursor_manifest:
+        raise SystemExit("Cursor manifest must not claim an unapproved open-source license")
+    cursor_logo = CLAUDE_TENANT / cursor_manifest["logo"]
+    if not cursor_logo.is_file():
+        raise SystemExit("Cursor plugin logo must be bundled")
+    cursor_channels = {channel["id"]: channel for channel in channels}
+    if cursor_channels["cursor-public"].get("status") != "blocked-license-review":
+        raise SystemExit("Cursor public status must preserve the licensing review gate")
+    if "private" in cursor_channels["cursor-public"]["detail"].lower():
+        raise SystemExit("Cursor public status must not claim the public repository is private")
 
     antigravity_manifest = json.loads(
         (CLAUDE_TENANT / ".antigravity-plugin/plugin.json").read_text()

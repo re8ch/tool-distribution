@@ -1,0 +1,13 @@
+{
+  "name": "re8ch-tools",
+  "owner": {
+    "name": "RE8CH"
+  },
+  "plugins": [
+    {
+      "name": "re8ch-tenant",
+      "source": "./plugins/re8ch-tenant",
+      "description": "Discover and use organization-scoped Re8ch services through the reviewed remote MCP endpoint."
+    }
+  ]
+}

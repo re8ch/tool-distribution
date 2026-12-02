@@ -1,0 +1,24 @@
+{
+  "name": "re8ch-tenant",
+  "displayName": "Re8ch",
+  "version": "0.3.0",
+  "description": "Discover organization-scoped Re8ch services, BYOC environments, Monitoring, Runtime Registry, dynamic skills, and Agent Directory presence.",
+  "author": {
+    "name": "RE8CH",
+    "url": "https://github.com/re8ch"
+  },
+  "keywords": [
+    "re8ch",
+    "mcp",
+    "cloud",
+    "byoc",
+    "monitoring",
+    "registry",
+    "agents"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "logo": "./assets/logo.svg",
+  "homepage": "https://re8ch.github.io/tool-distribution/",
+  "repository": "https://github.com/re8ch/tool-distribution"
+}
