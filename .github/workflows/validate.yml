@@ -15,5 +15,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
+      - run: python3 -m pip install 'jsonschema==4.26.0'
       - run: python3 scripts/validate_catalog.py
       - run: python3 scripts/validate_openai_re8ch.py
+      - run: python3 scripts/validate_connect_contract.py

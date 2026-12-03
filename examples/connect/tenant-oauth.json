@@ -1,0 +1,25 @@
+{
+  "apiVersion": "connect.re8ch.com/v1alpha1",
+  "kind": "MCPConnect",
+  "metadata": { "name": "re8ch-tenant", "displayName": "Re8ch" },
+  "spec": {
+    "transport": { "type": "streamable-http", "url": "https://tools.service.re8ch.com/tenant-native/mcp" },
+    "authentication": {
+      "type": "oauth2",
+      "grant": "dynamic-client-registration",
+      "protectedResourceMetadata": "https://tools.service.re8ch.com/.well-known/oauth-protected-resource",
+      "scopes": ["tenant.self-service"]
+    },
+    "tenant": { "resolution": "active-organization", "isolation": "per-user", "onChange": "reauthorize-and-rediscover" },
+    "discovery": { "mode": "mcp-native", "refresh": "on-tenant-change" },
+    "callbacks": [{ "purpose": "oauth-return", "url": "https://auth.service.re8ch.com/oauth/callback", "method": "GET", "signature": "oauth-state" }],
+    "capabilities": { "source": "discovery", "defaultAccess": "deny", "approvalRequiredFor": ["write", "destructive"] },
+    "adapters": [
+      { "host": "openai", "adapterRef": "re8ch.openai/v1" },
+      { "host": "anthropic", "adapterRef": "re8ch.anthropic/v1" },
+      { "host": "cursor", "adapterRef": "re8ch.cursor/v1" },
+      { "host": "qwenwork", "adapterRef": "re8ch.qwenwork/v1" }
+    ],
+    "policy": { "credentialSharing": "never", "adminApproval": "host-policy", "egressHosts": ["tools.service.re8ch.com", "auth.service.re8ch.com"], "audit": "required" }
+  }
+}

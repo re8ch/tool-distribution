@@ -17,6 +17,16 @@ Validate the machine-readable catalog before publication:
 python3 scripts/validate_catalog.py
 ```
 
+The provider-neutral connection declaration is defined by
+[`schemas/connect.schema.json`](schemas/connect.schema.json) and the boundaries
+in [`docs/connect-contract.md`](docs/connect-contract.md). Validate its OAuth,
+legacy SSE, normal-login adapter, and BYOC examples with:
+
+```sh
+python3 -m pip install 'jsonschema==4.26.0'
+python3 scripts/validate_connect_contract.py
+```
+
 ## Install plugins from one Git source
 
 Use `re8ch/tool-distribution` as the marketplace repository in Claude, Claude

@@ -1,0 +1,13 @@
+{
+  "apiVersion": "connect.re8ch.com/v1alpha1",
+  "kind": "MCPConnect",
+  "metadata": { "name": "tenant-byoc", "displayName": "Tenant BYOC" },
+  "spec": {
+    "transport": { "type": "byoc", "adapterRef": "re8ch.byoc-public-edge/v1", "endpointRef": "runtime-registry/tenant-cluster" },
+    "authentication": { "type": "workload-identity", "adapterRef": "re8ch.workload-identity/v1" },
+    "tenant": { "resolution": "byoc", "isolation": "dedicated", "resolverRef": "re8ch.runtime-registry/v1", "onChange": "reauthorize-and-rediscover" },
+    "discovery": { "mode": "operation", "operationRef": "runtime-registry/resolve-capabilities", "refresh": "per-session" },
+    "capabilities": { "source": "discovery", "defaultAccess": "deny", "approvalRequiredFor": ["write", "external-side-effect"] },
+    "policy": { "credentialSharing": "never", "adminApproval": "required", "audit": "required" }
+  }
+}
