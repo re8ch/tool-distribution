@@ -37,10 +37,20 @@ files does not grant permission to operate RE8CH services.
 Cursor team marketplace: a Team or Enterprise administrator imports
 `https://github.com/re8ch/tool-distribution.git` as a Git marketplace and
 enables `re8ch-tenant`. Cursor reads `.cursor-plugin/marketplace.json`, then
-loads the plugin's skills and its single OAuth-protected remote MCP server.
+loads the plugin's skills and its Cursor-specific minimal MCP descriptor.
+After installing, explicitly enable the plugin for the current workspace or
+profile and reload the window. A downloaded marketplace cache is not evidence
+that Cursor registered the MCP server or completed `tools/list`.
 Installing or requiring the plugin does not grant a Re8ch organization role;
 the signed-in identity, organization membership and server-side grants remain
 authoritative.
+
+Cursor connects to `https://tools.service.re8ch.com/tenant-plugin/mcp` and
+discovers OAuth from the server's `401` challenge. The Cursor descriptor does
+not reuse Claude-specific `oauth.scopes`; protected-resource metadata is the
+authority for supported scopes. Do not merge or publish this package until the
+endpoint and `/.well-known/oauth-protected-resource/tenant-plugin/mcp` are live
+and an authenticated `tools/list` returns a non-zero result.
 
 The same package is not yet eligible for Cursor's public marketplace. Cursor's
 publisher terms require a permissive open-source license, while the Re8ch

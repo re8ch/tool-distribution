@@ -100,12 +100,12 @@ def main() -> None:
     cursor_manifest = json.loads(
         (CLAUDE_TENANT / ".cursor-plugin/plugin.json").read_text()
     )
-    if cursor_manifest.get("version") != "0.3.0":
-        raise SystemExit("Cursor tenant plugin version must be 0.3.0")
+    if cursor_manifest.get("version") != "0.3.1":
+        raise SystemExit("Cursor tenant plugin version must be 0.3.1")
     if cursor_manifest.get("displayName") != "Re8ch":
         raise SystemExit("Cursor tenant plugin display name must be Re8ch")
-    if cursor_manifest.get("mcpServers") != "./.mcp.json":
-        raise SystemExit("Cursor tenant plugin must use the shared MCP manifest")
+    if cursor_manifest.get("mcpServers") != "./.cursor-plugin/mcp.json":
+        raise SystemExit("Cursor tenant plugin must use its provider-specific MCP manifest")
     if cursor_manifest.get("skills") != "./skills/":
         raise SystemExit("Cursor tenant plugin must bundle the reviewed skills")
     if "license" in cursor_manifest:
@@ -113,6 +113,19 @@ def main() -> None:
     cursor_logo = CLAUDE_TENANT / cursor_manifest["logo"]
     if not cursor_logo.is_file():
         raise SystemExit("Cursor plugin logo must be bundled")
+    cursor_mcp = json.loads(
+        (CLAUDE_TENANT / ".cursor-plugin/mcp.json").read_text()
+    )
+    if set(cursor_mcp.get("mcpServers", {})) != {"re8ch-tenant"}:
+        raise SystemExit("Cursor plugin must expose exactly one Re8ch MCP server")
+    cursor_server = cursor_mcp["mcpServers"]["re8ch-tenant"]
+    if set(cursor_server) != {"type", "url"}:
+        raise SystemExit("Cursor MCP server must contain only type and url")
+    if cursor_server != {
+        "type": "http",
+        "url": "https://tools.service.re8ch.com/tenant-plugin/mcp",
+    }:
+        raise SystemExit("Cursor MCP server must use the dedicated tenant-plugin endpoint")
     cursor_channels = {channel["id"]: channel for channel in channels}
     if cursor_channels["cursor-public"].get("status") != "blocked-license-review":
         raise SystemExit("Cursor public status must preserve the licensing review gate")
