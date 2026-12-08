@@ -61,8 +61,8 @@ def main() -> None:
     claude_skill = (CLAUDE_TENANT / "skills/tenant-self-service/SKILL.md").read_text()
     claude_icon = (CLAUDE_TENANT / ".claude-plugin/icon.png").read_bytes()
 
-    if claude_manifest.get("version") != "0.3.0":
-        raise SystemExit("Claude tenant plugin version must be 0.3.0")
+    if claude_manifest.get("version") != VERSION:
+        raise SystemExit(f"Claude tenant plugin version must be {VERSION}")
     if claude_manifest.get("displayName") != "Re8ch":
         raise SystemExit("Claude tenant plugin display name must be Re8ch")
     claude_server = claude_mcp["mcpServers"]["re8ch-tenant"]

@@ -30,6 +30,12 @@ for processing and retention details.
 
 ## Platform installation
 
+Claude Code:
+
+```sh
+/plugin install re8ch-tenant --marketplace re8ch/tool-distribution
+```
+
 - Claude and Claude Code load `.claude-plugin/plugin.json` and `.mcp.json`.
 - Antigravity and Gemini load `.antigravity-plugin/plugin.json` and
   `mcp_config.json`. Browser sign-in uses the same OAuth-protected remote MCP;
