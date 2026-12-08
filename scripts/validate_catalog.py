@@ -15,6 +15,7 @@ CATALOG = json.loads((ROOT / "docs/catalog.json").read_text())
 CLAUDE_TENANT = ROOT / "plugins/re8ch-tenant"
 CURSOR_MARKETPLACE = ROOT / ".cursor-plugin/marketplace.json"
 COZE_RE8CH = ROOT / "distribution/coze/re8ch"
+ANTIGRAVITY_RE8CH = ROOT / "distribution/antigravity/re8ch"
 
 
 def main() -> None:
@@ -133,9 +134,9 @@ def main() -> None:
         raise SystemExit("Cursor public status must not claim the public repository is private")
 
     antigravity_manifest = json.loads(
-        (CLAUDE_TENANT / ".antigravity-plugin/plugin.json").read_text()
+        (ANTIGRAVITY_RE8CH / "plugin.json").read_text()
     )
-    antigravity_mcp = json.loads((CLAUDE_TENANT / "mcp_config.json").read_text())
+    antigravity_mcp = json.loads((ANTIGRAVITY_RE8CH / "mcp_config.json").read_text())
     if antigravity_manifest.get("name") != "re8ch":
         raise SystemExit("Antigravity plugin name must be re8ch")
     if antigravity_manifest.get("displayName") != "Re8ch":
@@ -159,7 +160,7 @@ def main() -> None:
     antigravity_archive = ROOT / f"dist/re8ch-antigravity-{VERSION}.zip"
     with zipfile.ZipFile(antigravity_archive) as package:
         names = set(package.namelist())
-    for required in ("plugin.json", "mcp_config.json", "assets/logo.svg"):
+    for required in ("plugin.json", "mcp_config.json", "assets/logo.png"):
         if required not in names:
             raise SystemExit(f"Antigravity bundle is missing {required}")
     for forbidden in (".mcp.json", ".claude-plugin/plugin.json"):

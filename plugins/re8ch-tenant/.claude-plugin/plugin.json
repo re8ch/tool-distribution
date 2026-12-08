@@ -2,7 +2,7 @@
   "name": "re8ch-tenant",
   "displayName": "Re8ch",
   "version": "1.0.3",
-  "description": "Discover organization-scoped Re8ch services, BYOC environments, Monitoring, Runtime Registry, dynamic skills, and Agent Directory presence.",
+  "description": "Discover and manage services available to the active RE8CH organization, then refresh tools and skills after an organization switch.",
   "icon": "./.claude-plugin/icon.png",
   "privacyPolicyUrl": "https://re8ch.github.io/tool-distribution/privacy.html",
   "author": {
@@ -10,5 +10,13 @@
     "url": "https://github.com/re8ch"
   },
   "homepage": "https://re8ch.github.io/tool-distribution/",
-  "repository": "https://github.com/re8ch/tool-distribution"
+  "repository": "https://github.com/re8ch/tool-distribution",
+  "keywords": [
+    "re8ch",
+    "organization",
+    "byoc",
+    "monitoring",
+    "runtime-registry",
+    "mcp"
+  ]
 }
