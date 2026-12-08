@@ -1,7 +1,7 @@
 {
   "name": "re8ch-tenant",
   "displayName": "Re8ch",
-  "version": "0.3.0",
+  "version": "1.0.3",
   "description": "Discover organization-scoped Re8ch services, BYOC environments, Monitoring, Runtime Registry, dynamic skills, and Agent Directory presence.",
   "icon": "./.claude-plugin/icon.png",
   "privacyPolicyUrl": "https://re8ch.github.io/tool-distribution/privacy.html",
