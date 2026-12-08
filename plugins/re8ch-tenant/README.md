@@ -51,8 +51,9 @@ Claude Code:
 ```
 
 - Claude and Claude Code load `.claude-plugin/plugin.json` and `.mcp.json`.
-- Antigravity and Gemini load `.antigravity-plugin/plugin.json` and
-  `mcp_config.json`. Browser sign-in uses the same OAuth-protected remote MCP;
+- Antigravity and Gemini use the bundle built from
+  `distribution/antigravity/re8ch` (`plugin.json` and `mcp_config.json`) plus
+  this folder's skills and assets. Browser sign-in uses the same OAuth-protected remote MCP;
   the OAuth provider must allow `https://antigravity.google.com/oauth/callback`.
 - Cursor loads `.cursor-plugin/plugin.json`, `.cursor-plugin/mcp.json`, and the
   `skills/` directory. The Cursor-only descriptor contains only `type` and

@@ -9,7 +9,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "plugins/re8ch-tenant"
-MANIFEST = SOURCE / ".antigravity-plugin/plugin.json"
+ANTIGRAVITY = ROOT / "distribution/antigravity/re8ch"
+MANIFEST = ANTIGRAVITY / "plugin.json"
 VERSION = json.loads(MANIFEST.read_text())["version"]
 OUTPUT = ROOT / "dist" / f"re8ch-antigravity-{VERSION}"
 ARCHIVE = OUTPUT.parent / f"{OUTPUT.name}.zip"
@@ -21,7 +22,8 @@ def main() -> None:
     OUTPUT.mkdir(parents=True)
 
     shutil.copy2(MANIFEST, OUTPUT / "plugin.json")
-    for filename in ("README.md", "LICENSE", "mcp_config.json"):
+    shutil.copy2(ANTIGRAVITY / "mcp_config.json", OUTPUT / "mcp_config.json")
+    for filename in ("README.md", "LICENSE"):
         shutil.copy2(SOURCE / filename, OUTPUT / filename)
     for directory in ("assets", "skills"):
         shutil.copytree(SOURCE / directory, OUTPUT / directory)
