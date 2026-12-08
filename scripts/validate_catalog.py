@@ -159,7 +159,7 @@ def main() -> None:
     antigravity_archive = ROOT / f"dist/re8ch-antigravity-{VERSION}.zip"
     with zipfile.ZipFile(antigravity_archive) as package:
         names = set(package.namelist())
-    for required in ("plugin.json", "mcp_config.json", "assets/logo.svg"):
+    for required in ("plugin.json", "mcp_config.json", "assets/logo.png"):
         if required not in names:
             raise SystemExit(f"Antigravity bundle is missing {required}")
     for forbidden in (".mcp.json", ".claude-plugin/plugin.json"):

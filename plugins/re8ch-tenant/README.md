@@ -1,9 +1,23 @@
-# RE8CH
+# Re8ch
 
-One OAuth-protected RE8CH connection exposes the capabilities of the active
-organization. There is no separate administrator plugin: users may select only
-organizations returned by the server, and each organization publishes its own
-services, concrete tools, BYOC environments, and dynamic skills.
+![Re8ch](assets/logo.png)
+
+Re8ch connects Claude to the services of your active RE8CH organization
+through one OAuth-protected remote MCP connection
+(`https://tools.service.re8ch.com/tenant-native/mcp`). Discover and manage the
+services available to that organization, then refresh tools and skills after
+an organization switch. There is no separate administrator plugin: you can
+select only organizations returned by the server, and each organization
+publishes its own services, concrete tools, BYOC environments, and dynamic
+skills.
+
+## What you can ask
+
+- Show the capabilities available to my active RE8CH organization.
+- Switch organization and refresh the skills available there.
+- Show agents in this organization and what they are doing.
+
+## How it works
 
 Start with `tenant_self_service_capabilities`. After an organization switch,
 refresh capabilities, the concrete tool list, and relevant dynamic skills.

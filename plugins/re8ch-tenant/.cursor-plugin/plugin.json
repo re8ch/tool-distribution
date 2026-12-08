@@ -18,7 +18,7 @@
   ],
   "skills": "./skills/",
   "mcpServers": "./.cursor-plugin/mcp.json",
-  "logo": "./assets/logo.svg",
+  "logo": "./assets/logo.png",
   "homepage": "https://re8ch.github.io/tool-distribution/",
   "repository": "https://github.com/re8ch/tool-distribution"
 }
