@@ -34,7 +34,7 @@
       "name": "re8ch-tenant",
       "displayName": "Re8ch",
       "source": "./plugins/re8ch-tenant",
-      "description": "Use organization-scoped Re8ch cloud capabilities through OAuth."
+      "description": "Manage RE8CH services. With permission, MCP tools can send messages, publish content, delete resources, and change access in the active organization."
     }
   ]
 }

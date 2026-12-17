@@ -11,6 +11,24 @@ select only organizations returned by the server, and each organization
 publishes its own services, concrete tools, BYOC environments, and dynamic
 skills.
 
+## What the MCP server can do
+
+Depending on the services enabled for your active organization and your
+permissions, the server's tools can:
+
+- **Send messages** to recipients through connected services.
+- **Publish content** to a selected destination where others may see it.
+- **Delete resources**, including database instances. Deletion may permanently
+  remove stored data.
+- **Change access** by granting or revoking permissions for a resource.
+
+The plugin cannot make payments. Agent Directory is read-only. Messaging
+requires a separate messaging tool available in the active organization.
+
+Before taking any of these actions, check the active organization, the target
+and the intended effect. Ask for clarification if the recipient, audience,
+resource or permission change is unclear.
+
 ## What you can ask
 
 - Show the capabilities available to my active RE8CH organization.
