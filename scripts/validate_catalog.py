@@ -12,6 +12,7 @@ from build_openai_re8ch import APP_ID, VERSION
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = json.loads((ROOT / "docs/catalog.json").read_text())
+CLAUDE_VERSION = "1.0.4"
 CLAUDE_TENANT = ROOT / "plugins/re8ch-tenant"
 CURSOR_MARKETPLACE = ROOT / ".cursor-plugin/marketplace.json"
 COZE_RE8CH = ROOT / "distribution/coze/re8ch"
@@ -62,8 +63,15 @@ def main() -> None:
     claude_skill = (CLAUDE_TENANT / "skills/tenant-self-service/SKILL.md").read_text()
     claude_icon = (CLAUDE_TENANT / ".claude-plugin/icon.png").read_bytes()
 
-    if claude_manifest.get("version") != VERSION:
-        raise SystemExit(f"Claude tenant plugin version must be {VERSION}")
+    if claude_manifest.get("version") != CLAUDE_VERSION:
+        raise SystemExit(f"Claude tenant plugin version must be {CLAUDE_VERSION}")
+    for source, text in (
+        ("README", claude_readme),
+        ("manifest", claude_manifest.get("description", "")),
+    ):
+        for action in ("send messages", "publish content", "delete resources", "change access"):
+            if action not in text.lower():
+                raise SystemExit(f"Claude tenant {source} must disclose: {action}")
     if claude_manifest.get("displayName") != "Re8ch":
         raise SystemExit("Claude tenant plugin display name must be Re8ch")
     claude_server = claude_mcp["mcpServers"]["re8ch-tenant"]
