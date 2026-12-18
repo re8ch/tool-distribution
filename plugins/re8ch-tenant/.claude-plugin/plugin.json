@@ -1,8 +1,8 @@
 {
   "name": "re8ch-tenant",
   "displayName": "Re8ch",
-  "version": "0.3.0",
-  "description": "Discover organization-scoped Re8ch services, BYOC environments, Monitoring, Runtime Registry, dynamic skills, and Agent Directory presence.",
+  "version": "1.0.4",
+  "description": "Manage RE8CH services. With permission, MCP tools can send messages, publish content, delete resources, and change access in the active organization.",
   "icon": "./.claude-plugin/icon.png",
   "privacyPolicyUrl": "https://re8ch.github.io/tool-distribution/privacy.html",
   "author": {
@@ -10,5 +10,13 @@
     "url": "https://github.com/re8ch"
   },
   "homepage": "https://re8ch.github.io/tool-distribution/",
-  "repository": "https://github.com/re8ch/tool-distribution"
+  "repository": "https://github.com/re8ch/tool-distribution",
+  "keywords": [
+    "re8ch",
+    "organization",
+    "byoc",
+    "monitoring",
+    "runtime-registry",
+    "mcp"
+  ]
 }

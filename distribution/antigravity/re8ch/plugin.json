@@ -4,7 +4,7 @@
   "displayName": "Re8ch",
   "version": "1.0.3",
   "description": "Discover and use organization-scoped Re8ch services, BYOC environments, monitoring, registries, dynamic skills, and agents.",
-  "logo": "assets/logo.svg",
+  "logo": "assets/logo.png",
   "suggestedPrompts": [
     "Show my active Re8ch organization and available capabilities",
     "List same-organization agents and their current status",
