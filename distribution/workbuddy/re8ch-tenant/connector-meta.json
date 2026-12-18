@@ -1,13 +1,24 @@
 {
-  "name": "RE8CH 租户工具",
-  "name_zh": "RE8CH 租户工具",
-  "name_en": "RE8CH Tenant Tools",
+  "name": "Re8ch",
+  "name_zh": "Re8ch",
+  "name_en": "Re8ch",
   "description": "先动态查询当前组织的 Self Service 能力和内部工作流，再使用已授权工具。",
   "description_zh": "先动态查询当前组织的 Self Service 能力和内部工作流，再使用已授权工具。",
   "description_en": "Discover the active organization's live self-service capabilities and reviewed workflows before using authorized tools.",
   "source": "re8ch-tenant",
   "type": "mcp",
-  "version": "0.1.0",
+  "version": "1.0.3",
+  "auth_mode": "server-side",
+  "minWorkbuddyVersion": "4.24.0",
+  "server_auth": {
+    "auth_type": "mcp_oauth",
+    "data": {
+      "mcp_oauth": {
+        "server_url": "https://tools.service.re8ch.com/tenant-native/mcp",
+        "scopes": "openid profile email offline_access"
+      }
+    }
+  },
   "examples_zh": ["动态查询当前组织的 Self Service 能力", "查找当前组织可用的内部工作流"],
   "examples_en": ["Discover self-service capabilities for my active organization", "Find reviewed internal workflows available to my organization"]
 }

@@ -1,0 +1,48 @@
+manifest_version: 2
+app_key: db_app_9kIh7uE
+name: Re8ch
+mcp_server:
+  end_point: https://tools.service.re8ch.com/tenant-native/doubao/mcp
+  description: Re8ch 组织感知远程 MCP
+  mcp_config:
+    protocol: Streamable
+  user_auth:
+    fetch_token_url: https://tools.service.re8ch.com/tenant-native/doubao/auth/fetch-token
+    refresh_token_url: https://tools.service.re8ch.com/tenant-native/doubao/auth/refresh-token
+    delete_userinfo_url: https://tools.service.re8ch.com/tenant-native/doubao/auth/delete-userinfo
+tools:
+  tenant_organization_context_list:
+    login_type: normal
+    description: 列出当前用户获准访问的组织，并标明当前活动组织。
+    output:
+      kind: execution_result
+  tenant_organization_context_select:
+    login_type: normal
+    description: 从服务端返回的组织中选择活动组织；切换后必须重新发现能力和动态 Skill。
+    output:
+      kind: execution_result
+  tenant_self_service_capabilities:
+    login_type: normal
+    description: 发现活动组织获准的能力、Ready 命名空间和具体操作，包括 Runtime Registry。
+    output:
+      kind: execution_result
+  byoc_connection_list:
+    login_type: normal
+    description: 列出活动组织拥有的 BYOC 连接及其健康状态。
+    output:
+      kind: execution_result
+  monitoring_catalog:
+    login_type: normal
+    description: 读取活动组织可用的 Monitoring 或 Observability 能力和数据源。
+    output:
+      kind: execution_result
+  agent_directory_list:
+    login_type: normal
+    description: 列出活动组织内 Agent 的在线状态和公开工作摘要。
+    output:
+      kind: execution_result
+  dynamic_skill_search:
+    login_type: normal
+    description: 搜索活动组织可见的已审核动态 Skill；结果是工作流说明，不是连接器。
+    output:
+      kind: execution_result
