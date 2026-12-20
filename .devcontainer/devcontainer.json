@@ -1,0 +1,6 @@
+{
+  "name": "tool-distribution",
+  "image": "mcr.microsoft.com/devcontainers/python:1-3.12-bookworm",
+  "remoteUser": "vscode",
+  "postCreateCommand": "sh .devcontainer/check.sh"
+}
