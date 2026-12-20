@@ -7,7 +7,9 @@ import tempfile
 import zipfile
 from pathlib import Path
 
-from build_openai_re8ch import APP_ID, VERSION
+from build_openai_re8ch import APP_ID, VERSION as OPENAI_VERSION
+
+VERSION = "1.0.3"
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -267,7 +269,7 @@ def main() -> None:
         raise SystemExit("Doubao Widget must consume platform-provided view data")
 
     subprocess.run(["python3", str(ROOT / "scripts/build_openai_re8ch.py")], check=True, capture_output=True, text=True)
-    archive = ROOT / f"dist/{APP_ID}-{VERSION}.zip"
+    archive = ROOT / f"dist/{APP_ID}-{OPENAI_VERSION}.zip"
     with tempfile.TemporaryDirectory() as temporary, zipfile.ZipFile(archive) as package:
         package.extractall(temporary)
         package_root = Path(temporary)
@@ -276,8 +278,8 @@ def main() -> None:
         self_service = (package_root / "skills/tenant-self-service/SKILL.md").read_text()
         organization = (package_root / "skills/organization-context/SKILL.md").read_text()
         directory = (package_root / "skills/agent-directory/SKILL.md").read_text()
-    if openai_manifest.get("version") != VERSION:
-        raise SystemExit(f"OpenAI Re8ch package version must be {VERSION}")
+    if openai_manifest.get("version") != OPENAI_VERSION:
+        raise SystemExit(f"OpenAI Re8ch package version must be {OPENAI_VERSION}")
     if set(openai_mcp["mcpServers"]) != {"re8ch-tenant"}:
         raise SystemExit("OpenAI Re8ch package must use only the unified tenant MCP")
     if openai_mcp["mcpServers"]["re8ch-tenant"]["url"] != (

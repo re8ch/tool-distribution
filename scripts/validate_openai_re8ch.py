@@ -61,7 +61,7 @@ def main() -> None:
         acceptance = json.loads(archive.read("review/acceptance.json"))
 
     assert manifest["name"] == APP_ID
-    assert manifest["version"] == VERSION == "1.0.3"
+    assert manifest["version"] == VERSION == "1.0.4"
     prompts = manifest["extensions"]["com.openai"]["interface"]["defaultPrompt"]
     assert 1 <= len(prompts) <= 3
     assert all(len(prompt) <= 128 for prompt in prompts)
@@ -95,6 +95,7 @@ def main() -> None:
         "organization-owned service instance", "static tool name",
         "tenant_organization_context_list", "tenant_organization_context_select",
         "dynamic_skill_search", "agent_directory_list",
+        "srn.observer", "grafana_get_dashboard_panel_queries", "grafana_query_prometheus",
     ):
         assert required in text, f"consumer compatibility contract is missing {required}"
     print(f"validated {second} sha256={first_digest}")
