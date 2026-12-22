@@ -14,7 +14,7 @@ VERSION = "1.0.3"
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = json.loads((ROOT / "docs/catalog.json").read_text())
-CLAUDE_VERSION = "1.0.5"
+CLAUDE_VERSION = "1.0.6"
 CLAUDE_TENANT = ROOT / "plugins/re8ch-tenant"
 CURSOR_MARKETPLACE = ROOT / ".cursor-plugin/marketplace.json"
 COZE_RE8CH = ROOT / "distribution/coze/re8ch"

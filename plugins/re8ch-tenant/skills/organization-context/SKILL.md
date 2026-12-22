@@ -1,6 +1,6 @@
 ---
 name: organization-context
-description: Select an authorized RE8CH organization and refresh its capabilities and dynamic skills.
+description: Select an authorized RE8CH organization and refresh its capabilities.
 ---
 
 # Organization Context
@@ -13,9 +13,7 @@ After selection succeeds:
 
 1. Re-run `tenant_self_service_capabilities`.
 2. Refresh the concrete tool list when the client supports tool-list changes.
-3. Search dynamic skills for the active organization's available service
-   classes, then load only skills relevant to the current task.
-4. Discard cached grants, instances, bindings, BYOC targets, Agent Directory
+3. Discard cached grants, instances, bindings, BYOC targets, Agent Directory
    entries, and write assumptions from the previous organization.
 
 Organization switching is the only administrator-context transition. Do not
