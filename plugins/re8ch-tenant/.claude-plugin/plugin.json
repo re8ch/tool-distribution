@@ -1,7 +1,7 @@
 {
   "name": "re8ch-tenant",
-  "displayName": "Re8ch",
-  "version": "1.0.4",
+  "displayName": "Re8ch Tenant",
+  "version": "1.0.5",
   "description": "Manage RE8CH services. With permission, MCP tools can send messages, publish content, delete resources, and change access in the active organization.",
   "icon": "./.claude-plugin/icon.png",
   "privacyPolicyUrl": "https://re8ch.github.io/tool-distribution/privacy.html",
