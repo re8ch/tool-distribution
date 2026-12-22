@@ -14,7 +14,7 @@ VERSION = "1.0.3"
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = json.loads((ROOT / "docs/catalog.json").read_text())
-CLAUDE_VERSION = "1.0.4"
+CLAUDE_VERSION = "1.0.5"
 CLAUDE_TENANT = ROOT / "plugins/re8ch-tenant"
 CURSOR_MARKETPLACE = ROOT / ".cursor-plugin/marketplace.json"
 COZE_RE8CH = ROOT / "distribution/coze/re8ch"
@@ -76,8 +76,8 @@ def main() -> None:
         for action in ("send messages", "publish content", "delete resources", "change access"):
             if action not in text.lower():
                 raise SystemExit(f"Claude tenant {source} must disclose: {action}")
-    if claude_manifest.get("displayName") != "Re8ch":
-        raise SystemExit("Claude tenant plugin display name must be Re8ch")
+    if claude_manifest.get("displayName") != "Re8ch Tenant":
+        raise SystemExit("Claude tenant plugin display name must be Re8ch Tenant")
     claude_server = claude_mcp["mcpServers"]["re8ch-tenant"]
     allowed_claude_server_keys = {"type", "url", "headers", "headersHelper", "oauth"}
     unknown_claude_server_keys = set(claude_server) - allowed_claude_server_keys
@@ -113,10 +113,10 @@ def main() -> None:
     cursor_manifest = json.loads(
         (CLAUDE_TENANT / ".cursor-plugin/plugin.json").read_text()
     )
-    if cursor_manifest.get("version") != "0.3.1":
-        raise SystemExit("Cursor tenant plugin version must be 0.3.1")
-    if cursor_manifest.get("displayName") != "Re8ch":
-        raise SystemExit("Cursor tenant plugin display name must be Re8ch")
+    if cursor_manifest.get("version") != "0.3.2":
+        raise SystemExit("Cursor tenant plugin version must be 0.3.2")
+    if cursor_manifest.get("displayName") != "Re8ch Tenant":
+        raise SystemExit("Cursor tenant plugin display name must be Re8ch Tenant")
     if cursor_manifest.get("mcpServers") != "./.cursor-plugin/mcp.json":
         raise SystemExit("Cursor tenant plugin must use its provider-specific MCP manifest")
     if cursor_manifest.get("skills") != "./skills/":

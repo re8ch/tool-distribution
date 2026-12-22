@@ -1,8 +1,8 @@
-# Re8ch
+# Re8ch Tenant
 
-![Re8ch](assets/logo.png)
+![Re8ch Tenant](assets/logo.png)
 
-Re8ch connects Claude to the services of your active RE8CH organization
+Re8ch Tenant connects Claude to the services of your active RE8CH organization
 through one OAuth-protected remote MCP connection
 (`https://tools.service.re8ch.com/tenant-native/mcp`). Discover and manage the
 services available to that organization, then refresh tools and skills after

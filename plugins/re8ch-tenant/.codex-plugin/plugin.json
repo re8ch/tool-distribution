@@ -8,7 +8,7 @@
   },
   "skills": "./skills/",
   "interface": {
-    "displayName": "Re8ch",
+    "displayName": "Re8ch Tenant",
     "shortDescription": "Use services available to your active organization.",
     "longDescription": "Switch among authorized organizations, refresh organization-specific capabilities and dynamic skills, manage abstract service instances, use concrete service tools, inspect BYOC environments, and view same-organization Agent Directory presence.",
     "developerName": "RE8CH",
