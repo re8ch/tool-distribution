@@ -113,10 +113,10 @@ def main() -> None:
     cursor_manifest = json.loads(
         (CLAUDE_TENANT / ".cursor-plugin/plugin.json").read_text()
     )
-    if cursor_manifest.get("version") != "0.3.2":
-        raise SystemExit("Cursor tenant plugin version must be 0.3.2")
-    if cursor_manifest.get("displayName") != "Re8ch Tenant":
-        raise SystemExit("Cursor tenant plugin display name must be Re8ch Tenant")
+    if cursor_manifest.get("version") != "0.3.1":
+        raise SystemExit("Cursor tenant plugin version must be 0.3.1")
+    if cursor_manifest.get("displayName") != "Re8ch":
+        raise SystemExit("Cursor tenant plugin display name must be Re8ch")
     if cursor_manifest.get("mcpServers") != "./.cursor-plugin/mcp.json":
         raise SystemExit("Cursor tenant plugin must use its provider-specific MCP manifest")
     if cursor_manifest.get("skills") != "./skills/":
