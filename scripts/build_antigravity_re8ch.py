@@ -8,7 +8,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "plugins/re8ch-tenant"
+SOURCE = ROOT / "plugins/re8ch"
 ANTIGRAVITY = ROOT / "distribution/antigravity/re8ch"
 MANIFEST = ANTIGRAVITY / "plugin.json"
 VERSION = json.loads(MANIFEST.read_text())["version"]

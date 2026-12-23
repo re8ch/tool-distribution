@@ -1,7 +1,7 @@
 # Re8ch OpenAI review package
 
 This directory contains the source-only additions for the reproducible OpenAI
-review ZIP. Shared tenant skills are read from `plugins/re8ch-tenant`; the ZIP
+review ZIP. Shared tenant skills are read from `plugins/re8ch`; the ZIP
 is built with:
 
 ```sh
