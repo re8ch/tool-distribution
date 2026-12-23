@@ -14,8 +14,9 @@ VERSION = "1.0.3"
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = json.loads((ROOT / "docs/catalog.json").read_text())
-CLAUDE_VERSION = "1.0.6"
+CLAUDE_VERSION = "1.0.7"
 CLAUDE_TENANT = ROOT / "plugins/re8ch-tenant"
+SHARED_TENANT = ROOT / "plugins/re8ch"
 CURSOR_MARKETPLACE = ROOT / ".cursor-plugin/marketplace.json"
 COZE_RE8CH = ROOT / "distribution/coze/re8ch"
 WORKBUDDY_RE8CH = ROOT / "distribution/workbuddy/re8ch-tenant"
@@ -89,9 +90,18 @@ def main() -> None:
         "https://tools.service.re8ch.com/tenant-native/mcp"
     ):
         raise SystemExit("Claude tenant plugin must use the tenant-native endpoint")
-    for required in ("no separate administrator plugin", "Runtime Registry", "Agent Directory"):
-        if required not in claude_readme:
-            raise SystemExit(f"Claude tenant README is missing organization boundary: {required}")
+    claude_entries = {path.name for path in CLAUDE_TENANT.iterdir()}
+    if claude_entries != {".claude-plugin", ".mcp.json", "LICENSE", "README.md", "skills"}:
+        raise SystemExit(f"Claude tenant plugin must stay minimal: {sorted(claude_entries)}")
+    claude_skills = {path.parent.name for path in CLAUDE_TENANT.glob("skills/*/SKILL.md")}
+    if claude_skills != {"tenant-self-service", "tenant-byoc", "tenant-database", "tenant-observability", "tenant-registry"}:
+        raise SystemExit(f"Claude tenant skills drifted: {sorted(claude_skills)}")
+    claude_text = claude_readme + "".join(
+        path.read_text() for path in CLAUDE_TENANT.glob("skills/*/SKILL.md")
+    )
+    for forbidden in ("dynamic_skill", "postgres_admin_sql", "ssh-broker", "tenant-plugin/mcp"):
+        if forbidden in claude_text:
+            raise SystemExit(f"Claude tenant plugin must not reference {forbidden}")
     if "Never accept an organization id, role, or grant override" not in claude_skill:
         raise SystemExit("Claude tenant skill must preserve organization authority boundaries")
     if not claude_icon.startswith(b"\x89PNG\r\n\x1a\n"):
@@ -103,7 +113,7 @@ def main() -> None:
     cursor_entries = cursor_marketplace.get("plugins", [])
     if cursor_entries != [{
         "name": "re8ch-tenant",
-        "source": "./plugins/re8ch-tenant",
+        "source": "./plugins/re8ch",
         "description": (
             "Discover and use organization-scoped Re8ch services through the "
             "reviewed remote MCP endpoint."
@@ -111,7 +121,7 @@ def main() -> None:
     }]:
         raise SystemExit("Cursor marketplace must expose only the tenant plugin")
     cursor_manifest = json.loads(
-        (CLAUDE_TENANT / ".cursor-plugin/plugin.json").read_text()
+        (SHARED_TENANT / ".cursor-plugin/plugin.json").read_text()
     )
     if cursor_manifest.get("version") != "0.3.1":
         raise SystemExit("Cursor tenant plugin version must be 0.3.1")
@@ -123,11 +133,11 @@ def main() -> None:
         raise SystemExit("Cursor tenant plugin must bundle the reviewed skills")
     if "license" in cursor_manifest:
         raise SystemExit("Cursor manifest must not claim an unapproved open-source license")
-    cursor_logo = CLAUDE_TENANT / cursor_manifest["logo"]
+    cursor_logo = SHARED_TENANT / cursor_manifest["logo"]
     if not cursor_logo.is_file():
         raise SystemExit("Cursor plugin logo must be bundled")
     cursor_mcp = json.loads(
-        (CLAUDE_TENANT / ".cursor-plugin/mcp.json").read_text()
+        (SHARED_TENANT / ".cursor-plugin/mcp.json").read_text()
     )
     if set(cursor_mcp.get("mcpServers", {})) != {"re8ch-tenant"}:
         raise SystemExit("Cursor plugin must expose exactly one Re8ch MCP server")
@@ -160,7 +170,7 @@ def main() -> None:
         raise SystemExit("Antigravity plugin must use the unified tenant endpoint")
     if "oauth" not in antigravity_server:
         raise SystemExit("Antigravity plugin must use browser OAuth")
-    antigravity_logo = CLAUDE_TENANT / antigravity_manifest["logo"]
+    antigravity_logo = SHARED_TENANT / antigravity_manifest["logo"]
     if not antigravity_logo.is_file():
         raise SystemExit("Antigravity plugin logo must be bundled")
     subprocess.run(

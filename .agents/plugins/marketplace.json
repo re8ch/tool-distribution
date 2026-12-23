@@ -68,7 +68,7 @@
       "name": "re8ch-tenant",
       "source": {
         "source": "local",
-        "path": "./plugins/re8ch-tenant"
+        "path": "./plugins/re8ch"
       },
       "policy": {
         "installation": "AVAILABLE",
