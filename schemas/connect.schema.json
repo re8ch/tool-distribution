@@ -1,0 +1,195 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://re8ch.com/schemas/connect/v1alpha1.json",
+  "title": "RE8CH MCP Connect",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["apiVersion", "kind", "metadata", "spec"],
+  "properties": {
+    "apiVersion": { "const": "connect.re8ch.com/v1alpha1" },
+    "kind": { "const": "MCPConnect" },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "displayName"],
+      "properties": {
+        "name": { "type": "string", "pattern": "^[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?$", "maxLength": 63 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 500 },
+        "labels": { "type": "object", "additionalProperties": { "type": "string", "maxLength": 120 } }
+      }
+    },
+    "spec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["transport", "authentication", "tenant", "discovery", "capabilities"],
+      "properties": {
+        "transport": { "$ref": "#/$defs/transport" },
+        "authentication": { "$ref": "#/$defs/authentication" },
+        "tenant": { "$ref": "#/$defs/tenant" },
+        "discovery": { "$ref": "#/$defs/discovery" },
+        "callbacks": { "type": "array", "items": { "$ref": "#/$defs/callback" }, "uniqueItems": true },
+        "capabilities": { "$ref": "#/$defs/capabilities" },
+        "adapters": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/adapter" },
+          "uniqueItems": true
+        },
+        "policy": { "$ref": "#/$defs/policy" }
+      }
+    }
+  },
+  "$defs": {
+    "httpsUrl": { "type": "string", "format": "uri", "pattern": "^https://" },
+    "secretRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["provider", "name"],
+      "properties": {
+        "provider": { "enum": ["platform-managed", "credential-broker", "vault", "kubernetes", "environment"] },
+        "name": { "type": "string", "minLength": 1, "maxLength": 253 },
+        "key": { "type": "string", "minLength": 1, "maxLength": 253 }
+      }
+    },
+    "transport": {
+      "oneOf": [
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["type", "url"],
+          "properties": {
+            "type": { "enum": ["streamable-http", "sse"] },
+            "url": { "$ref": "#/$defs/httpsUrl" },
+            "protocolVersion": { "type": "string" },
+            "headers": {
+              "type": "object",
+              "additionalProperties": { "$ref": "#/$defs/secretRef" }
+            }
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["type", "command"],
+          "properties": {
+            "type": { "const": "stdio" },
+            "command": { "type": "string", "minLength": 1 },
+            "args": { "type": "array", "items": { "type": "string" } },
+            "environment": { "type": "object", "additionalProperties": { "$ref": "#/$defs/secretRef" } }
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["type", "adapterRef"],
+          "properties": {
+            "type": { "enum": ["platform-native", "byoc"] },
+            "adapterRef": { "type": "string", "pattern": "^[a-z0-9.-]+/v[0-9]+$" },
+            "endpointRef": { "type": "string", "minLength": 1 }
+          }
+        }
+      ]
+    },
+    "authentication": {
+      "oneOf": [
+        { "type": "object", "additionalProperties": false, "required": ["type"], "properties": { "type": { "const": "none" } } },
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["type", "grant", "scopes"],
+          "properties": {
+            "type": { "enum": ["oauth2", "oidc"] },
+            "grant": { "enum": ["authorization-code-pkce", "client-credentials", "device-code", "dynamic-client-registration"] },
+            "issuer": { "$ref": "#/$defs/httpsUrl" },
+            "protectedResourceMetadata": { "$ref": "#/$defs/httpsUrl" },
+            "authorizationEndpoint": { "$ref": "#/$defs/httpsUrl" },
+            "tokenEndpoint": { "$ref": "#/$defs/httpsUrl" },
+            "registrationEndpoint": { "$ref": "#/$defs/httpsUrl" },
+            "clientId": { "type": "string" },
+            "clientSecretRef": { "$ref": "#/$defs/secretRef" },
+            "scopes": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true }
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["type", "placement", "secretRef"],
+          "properties": {
+            "type": { "enum": ["api-key", "bearer"] },
+            "placement": { "enum": ["authorization-header", "header", "query"] },
+            "name": { "type": "string" },
+            "prefix": { "type": "string" },
+            "secretRef": { "$ref": "#/$defs/secretRef" }
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["type", "adapterRef"],
+          "properties": {
+            "type": { "enum": ["normal-login", "workload-identity", "custom"] },
+            "adapterRef": { "type": "string", "pattern": "^[a-z0-9.-]+/v[0-9]+$" },
+            "credentialRef": { "$ref": "#/$defs/secretRef" }
+          }
+        }
+      ]
+    },
+    "tenant": {
+      "type": "object", "additionalProperties": false,
+      "required": ["resolution", "isolation", "onChange"],
+      "properties": {
+        "resolution": { "enum": ["active-organization", "user-selected", "fixed", "host-mapped", "byoc"] },
+        "isolation": { "enum": ["per-user", "per-organization", "dedicated"] },
+        "tenantRef": { "type": "string" },
+        "resolverRef": { "type": "string", "pattern": "^[a-z0-9.-]+/v[0-9]+$" },
+        "onChange": { "const": "reauthorize-and-rediscover" }
+      }
+    },
+    "discovery": {
+      "type": "object", "additionalProperties": false,
+      "required": ["mode", "refresh"],
+      "properties": {
+        "mode": { "enum": ["mcp-native", "well-known", "operation", "static"] },
+        "url": { "$ref": "#/$defs/httpsUrl" },
+        "operationRef": { "type": "string", "pattern": "^[a-z0-9._/-]+$" },
+        "refresh": { "enum": ["on-connect", "on-tenant-change", "per-session"] }
+      }
+    },
+    "callback": {
+      "type": "object", "additionalProperties": false,
+      "required": ["purpose", "url", "method"],
+      "properties": {
+        "purpose": { "enum": ["oauth-return", "login-return", "token-refresh", "revoke", "account-delete", "webhook"] },
+        "url": { "$ref": "#/$defs/httpsUrl" },
+        "method": { "enum": ["GET", "POST", "DELETE"] },
+        "signature": { "enum": ["none", "oauth-state", "hmac-sha256", "jwt"] },
+        "secretRef": { "$ref": "#/$defs/secretRef" }
+      }
+    },
+    "capabilities": {
+      "type": "object", "additionalProperties": false,
+      "required": ["source", "defaultAccess"],
+      "properties": {
+        "source": { "enum": ["discovery", "declared", "hybrid"] },
+        "defaultAccess": { "enum": ["deny", "read-only", "allow"] },
+        "include": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "exclude": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "approvalRequiredFor": { "type": "array", "items": { "enum": ["write", "destructive", "external-side-effect"] }, "uniqueItems": true }
+      }
+    },
+    "adapter": {
+      "type": "object", "additionalProperties": false,
+      "required": ["host", "adapterRef"],
+      "properties": {
+        "host": { "type": "string", "pattern": "^[a-z0-9.-]+$" },
+        "adapterRef": { "type": "string", "pattern": "^[a-z0-9.-]+/v[0-9]+$" },
+        "minimumVersion": { "type": "string" },
+        "configuration": { "type": "object" },
+        "degradations": { "type": "array", "items": { "type": "string" }, "uniqueItems": true }
+      }
+    },
+    "policy": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "credentialSharing": { "enum": ["never", "organization-managed"] },
+        "adminApproval": { "enum": ["required", "optional", "host-policy"] },
+        "egressHosts": { "type": "array", "items": { "type": "string", "format": "hostname" }, "uniqueItems": true },
+        "audit": { "enum": ["required", "best-effort"] }
+      }
+    }
+  }
+}

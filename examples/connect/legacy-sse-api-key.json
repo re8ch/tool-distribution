@@ -1,0 +1,12 @@
+{
+  "apiVersion": "connect.re8ch.com/v1alpha1",
+  "kind": "MCPConnect",
+  "metadata": { "name": "legacy-reports", "displayName": "Legacy Reports" },
+  "spec": {
+    "transport": { "type": "sse", "url": "https://reports.example.com/sse" },
+    "authentication": { "type": "api-key", "placement": "header", "name": "X-API-Key", "secretRef": { "provider": "credential-broker", "name": "reports-user-key" } },
+    "tenant": { "resolution": "host-mapped", "isolation": "per-organization", "resolverRef": "example.host-tenant/v1", "onChange": "reauthorize-and-rediscover" },
+    "discovery": { "mode": "mcp-native", "refresh": "on-connect" },
+    "capabilities": { "source": "hybrid", "defaultAccess": "read-only", "exclude": ["reports.delete"] }
+  }
+}
