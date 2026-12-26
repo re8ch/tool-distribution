@@ -66,13 +66,14 @@ def stage(tmp):
         tree = git("write-tree", env=env)
         if not git("ls-tree", tree):
             raise ValueError(name)
-        ref = "refs/heads/release/" + name
-        if git("for-each-ref", "--format=%(refname)", ref):
-            old = git("rev-parse", ref)
-        elif name == "antigravity" and git("rev-parse", AGY + "^{tree}") == tree:
+        candidates = ["refs/remotes/origin/release/" + name, "refs/heads/release/" + name,
+                      "refs/staging/" + name]
+        existing = set(git("for-each-ref", "--format=%(refname)", *candidates).splitlines())
+        old = next((git("rev-parse", ref) for ref in candidates if ref in existing), None)
+        if not old and name == "antigravity":
+            if git("rev-parse", AGY + "^{tree}") != tree:
+                raise ValueError("Fetch the current Antigravity release before staging changes")
             old = AGY
-        else:
-            old = None
         if old and git("rev-parse", old + "^{tree}") == tree:
             refs[name] = old
         else:
