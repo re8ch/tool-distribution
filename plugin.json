@@ -1,0 +1,88 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "app-6ab9692ab6108191bc630a4055d7d3d7",
+  "version": "1.0.4",
+  "description": "Use one organization-aware RE8CH connection for BYOC, abstract service lifecycle, organization-specific concrete tools, reviewed dynamic skills, and the flat Agent Directory. Switching organization refreshes its grants, capabilities, tools and skills. Monitoring, Runtime Registry and Database capabilities remain available only when published and authorized for the active organization.",
+  "author": {
+    "name": "Re8ch",
+    "email": "business@re8ch.com",
+    "url": "https://re8ch.github.io/tool-distribution/"
+  },
+  "homepage": "https://re8ch.github.io/tool-distribution/",
+  "repository": "https://github.com/re8ch/tool-distribution",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Re8ch",
+        "shortDescription": "Manage your RE8CH services",
+        "longDescription": "Use one organization-aware RE8CH connection for BYOC, abstract service lifecycle, organization-specific concrete tools, reviewed dynamic skills, and the flat Agent Directory. Switching organization refreshes its grants, capabilities, tools and skills. Monitoring, Runtime Registry and Database capabilities remain available only when published and authorized for the active organization.",
+        "developerName": "Re8ch",
+        "category": "Developer Tools",
+        "capabilities": [
+          "Read",
+          "Write",
+          "OAuth",
+          "MCP"
+        ],
+        "websiteURL": "https://re8ch.github.io/tool-distribution/",
+        "supportURL": "https://github.com/re8ch/tool-distribution/issues",
+        "privacyPolicyURL": "https://re8ch.github.io/tool-distribution/privacy.html",
+        "termsOfServiceURL": "https://re8ch.github.io/tool-distribution/terms.html",
+        "defaultPrompt": [
+          "Show services, tools and reviewed skills for my active RE8CH organization, including BYOC, Monitoring and Runtime Registry.",
+          "Switch organization and refresh its capabilities, tools and dynamic skills.",
+          "Show agents in this organization and their public liveness and activity."
+        ],
+        "logo": "./assets/logo-no-edge.png",
+        "composerIcon": "./assets/logo-no-edge.png",
+        "logoDark": "./assets/logo-no-edge.png",
+        "composerIconDark": "./assets/logo-no-edge.png"
+      },
+      "publication": {
+        "release_notes": "V3 uses one organization-aware MCP connection. It refreshes organization-specific capabilities and reviewed dynamic skills after a context switch, presents Kubernetes and multi-cluster access through BYOC, normalizes provider-backed products to Monitoring and Runtime Registry, preserves the existing service lifecycle and collaboration tools, and adds a flat same-organization Agent Directory with public liveness and coarse activity only.",
+        "translations": {
+          "zh-CN": {
+            "subtitle": "管理您的 RE8CH 服务",
+            "description": "发现并管理当前 RE8CH 组织拥有的服务。通过 BYOC 连接组织基础设施，从 Catalog 创建服务实例，并查看绑定和可审计用量。只有获得组织授权且具有 Ready 服务绑定的工具才可使用。"
+          },
+          "zh-TW": {
+            "subtitle": "管理您的 RE8CH 服務",
+            "description": "探索並管理目前 RE8CH 組織擁有的服務。透過 BYOC 連接組織基礎設施、從 Catalog 建立服務執行個體，並檢視綁定與可稽核用量。只有獲得組織授權且具有 Ready 服務綁定的工具才可使用。"
+          },
+          "ja-JP": {
+            "subtitle": "RE8CHサービスを管理",
+            "description": "現在のRE8CH組織が所有するサービスを確認、管理できます。BYOCで組織のインフラストラクチャを接続し、Catalogからサービスインスタンスを作成して、バインディングと監査可能な使用量を確認します。組織に承認され、Readyなサービスバインディングを持つツールのみ利用できます。"
+          },
+          "ko-KR": {
+            "subtitle": "RE8CH 서비스 관리",
+            "description": "현재 RE8CH 조직이 소유한 서비스를 검색하고 관리합니다. BYOC로 조직 인프라를 연결하고 Catalog에서 서비스 인스턴스를 생성하며 바인딩과 감사 가능한 사용량을 확인합니다. 조직에서 승인되고 Ready 서비스 바인딩이 있는 도구만 사용할 수 있습니다."
+          },
+          "es-ES": {
+            "subtitle": "Gestiona tus servicios RE8CH",
+            "description": "Descubre y gestiona los servicios de tu organización RE8CH activa. Conecta infraestructura mediante BYOC, crea instancias desde el Catálogo y revisa enlaces y uso auditable. Solo están disponibles las herramientas autorizadas para la organización con un enlace de servicio Ready."
+          },
+          "fr-FR": {
+            "subtitle": "Gérez vos services RE8CH",
+            "description": "Découvrez et gérez les services appartenant à votre organisation RE8CH active. Connectez l'infrastructure via BYOC, créez des instances depuis le Catalogue et consultez les liaisons et l'usage auditable. Seuls les outils autorisés avec une liaison de service Ready sont disponibles."
+          },
+          "de-DE": {
+            "subtitle": "RE8CH-Dienste verwalten",
+            "description": "Entdecken und verwalten Sie Dienste Ihrer aktiven RE8CH-Organisation. Verbinden Sie Infrastruktur über BYOC, erstellen Sie Instanzen aus dem Katalog und prüfen Sie Bindungen und auditierbare Nutzung. Verfügbar sind nur autorisierte Tools mit einer bereiten Dienstbindung."
+          },
+          "pt-BR": {
+            "subtitle": "Gerencie serviços RE8CH",
+            "description": "Descubra e gerencie serviços da sua organização RE8CH ativa. Conecte infraestrutura via BYOC, crie instâncias pelo Catálogo e consulte vínculos e uso auditável. Somente ferramentas autorizadas com um vínculo de serviço Ready ficam disponíveis."
+          },
+          "it-IT": {
+            "subtitle": "Gestisci i servizi RE8CH",
+            "description": "Scopri e gestisci i servizi dell'organizzazione RE8CH attiva. Collega l'infrastruttura tramite BYOC, crea istanze dal Catalogo e consulta binding e utilizzo verificabile. Sono disponibili solo gli strumenti autorizzati con un binding di servizio Ready."
+          },
+          "ar-SA": {
+            "subtitle": "إدارة خدمات RE8CH",
+            "description": "اكتشف الخدمات المملوكة لمؤسسة RE8CH النشطة وأدرها. صِل البنية التحتية عبر BYOC وأنشئ مثيلات من الكتالوج وراجع الارتباطات والاستخدام القابل للتدقيق. لا تتوفر إلا الأدوات المصرح بها للمؤسسة والتي لها ارتباط خدمة جاهز."
+          }
+        }
+      }
+    }
+  }
+}

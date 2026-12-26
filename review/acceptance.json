@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "endpoint": "https://tools.service.re8ch.com/tenant-native/mcp",
+  "requirements": [
+    {
+      "id": "single-mcp-server",
+      "assertion": "The package declares exactly one streamable HTTP MCP server."
+    },
+    {
+      "id": "organization-switch",
+      "assertion": "A selected organization must come from tenant_organization_context_list and the next request must use that context."
+    },
+    {
+      "id": "tool-refresh",
+      "assertion": "After a successful switch, capabilities and relevant dynamic skills are queried again and prior-organization assumptions are discarded."
+    },
+    {
+      "id": "agent-directory",
+      "assertion": "agent_directory_list returns only the active organization's flat public directory projection."
+    },
+    {
+      "id": "information-architecture",
+      "assertion": "BYOC, Monitoring or Observability, Runtime Registry and Database are user-facing capabilities; Kubernetes, Grafana and Harbor are implementation details."
+    },
+    {
+      "id": "compatibility",
+      "assertion": "Existing Catalog, service instance, binding, usage and scoped collaboration workflows remain review-covered."
+    },
+    {
+      "id": "secret-safety",
+      "assertion": "No password, token, private key, kubeconfig, provider credential or Secret value is requested or returned."
+    }
+  ]
+}
