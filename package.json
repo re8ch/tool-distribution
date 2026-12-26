@@ -1,0 +1,20 @@
+{
+  "name": "re8ch-doubao-plugin",
+  "version": "1.0.3",
+  "private": true,
+  "type": "module",
+  "description": "Re8ch organization-aware remote MCP plugin for Doubao",
+  "scripts": {
+    "check": "dbx check --file manifest.yaml",
+    "dev": "dbx dev",
+    "build": "dbx build",
+    "build:release": "dbx build --release 1.0.3"
+  },
+  "dependencies": {
+    "@doubao-dev/framework": "^0.4.0",
+    "@doubao-dev/template": "^0.5.1"
+  },
+  "devDependencies": {
+    "typescript": "6.0.3"
+  }
+}
