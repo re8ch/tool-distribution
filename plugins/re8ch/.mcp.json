@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "re8ch-tenant": {
+      "type": "http",
+      "url": "https://tools.service.re8ch.com/tenant-native/mcp",
+      "oauth": {
+        "scopes": "openid profile email offline_access"
+      }
+    }
+  }
+}

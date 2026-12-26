@@ -180,7 +180,7 @@ def main() -> None:
         capture_output=True,
         text=True,
     )
-    antigravity_archive = ROOT / f"dist/re8ch-antigravity-{VERSION}.zip"
+    antigravity_archive = ROOT / f"dist/re8ch-antigravity-{ANTIGRAVITY_VERSION}.zip"
     with zipfile.ZipFile(antigravity_archive) as package:
         names = set(package.namelist())
     for required in ("plugin.json", "mcp_config.json", "assets/logo.png"):
