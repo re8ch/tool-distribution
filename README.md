@@ -65,12 +65,12 @@ resource and does not embed a token, client secret or static OAuth client.
 WorkBuddy connector bundles are in [`distribution/workbuddy/`](distribution/workbuddy/).
 
 Antigravity and Gemini use the native manifest and MCP configuration in
-[`plugins/re8ch-tenant/`](plugins/re8ch-tenant/). Validate and install it with:
+[`distribution/antigravity/re8ch/`](distribution/antigravity/re8ch/). Validate and install it with:
 
 ```sh
 python3 scripts/build_antigravity_re8ch.py
-agy plugin validate --strict ./dist/re8ch-antigravity-1.0.3
-agy plugin install ./dist/re8ch-antigravity-1.0.3
+agy plugin validate --strict ./dist/re8ch-antigravity-1.0.4
+agy plugin install ./dist/re8ch-antigravity-1.0.4
 ```
 
 The Doubao channel no longer accepts new publications through Coze as of

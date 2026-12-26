@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "re8ch",
   "displayName": "Re8ch",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Discover and use organization-scoped Re8ch services, BYOC environments, monitoring, registries, dynamic skills, and agents.",
   "logo": "assets/logo.png",
   "suggestedPrompts": [

@@ -14,6 +14,7 @@ VERSION = "1.0.3"
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = json.loads((ROOT / "docs/catalog.json").read_text())
+ANTIGRAVITY_VERSION = "1.0.4"
 CLAUDE_VERSION = "1.0.7"
 CLAUDE_TENANT = ROOT / "plugins/re8ch-tenant"
 SHARED_TENANT = ROOT / "plugins/re8ch"
@@ -163,8 +164,8 @@ def main() -> None:
         raise SystemExit("Antigravity plugin name must be re8ch")
     if antigravity_manifest.get("displayName") != "Re8ch":
         raise SystemExit("Antigravity display name must be Re8ch")
-    if antigravity_manifest.get("version") != VERSION:
-        raise SystemExit(f"Antigravity plugin version must be {VERSION}")
+    if antigravity_manifest.get("version") != ANTIGRAVITY_VERSION:
+        raise SystemExit(f"Antigravity plugin version must be {ANTIGRAVITY_VERSION}")
     antigravity_server = antigravity_mcp["mcpServers"]["tenant"]
     if antigravity_server.get("url") != "https://tools.service.re8ch.com/tenant-native/mcp":
         raise SystemExit("Antigravity plugin must use the unified tenant endpoint")

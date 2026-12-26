@@ -23,10 +23,18 @@ def main() -> None:
 
     shutil.copy2(MANIFEST, OUTPUT / "plugin.json")
     shutil.copy2(ANTIGRAVITY / "mcp_config.json", OUTPUT / "mcp_config.json")
-    for filename in ("README.md", "LICENSE"):
-        shutil.copy2(SOURCE / filename, OUTPUT / filename)
+    shutil.copy2(ANTIGRAVITY / "README.md", OUTPUT / "README.md")
+    shutil.copy2(SOURCE / "LICENSE", OUTPUT / "LICENSE")
     for directory in ("assets", "skills"):
         shutil.copytree(SOURCE / directory, OUTPUT / directory)
+
+    # Use the native plugin connection name only in the generated skills.
+    servers = json.loads((OUTPUT / "mcp_config.json").read_text())["mcpServers"]
+    if list(servers) != ["tenant"]:
+        raise ValueError("Expected one Re8ch tenant connection")
+    for skill in (OUTPUT / "skills").glob("*/SKILL.md"):
+        text = skill.read_text().replace("`re8ch-tenant`", "`tenant`")
+        skill.write_text(text)
 
     ARCHIVE.unlink(missing_ok=True)
     with zipfile.ZipFile(ARCHIVE, "w", zipfile.ZIP_DEFLATED) as package:
